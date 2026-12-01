@@ -332,17 +332,25 @@ function smartEvent(n){if(typeof gtag==='function')gtag('event',n)}
 function parseSmart(t){
  var words={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
  var counts=Array.from(t.matchAll(/\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|friends|roommates|travelers|persons|of us)\b/gi)).map(m=>words[m[1].toLowerCase()]||Number(m[1]));
- var amounts=Array.from(t.matchAll(/\$\s*(\d[\d,]*(?:\.\d{1,2})?)(?![\d.])/g)).map(m=>Number(m[1].replace(/,/g,'')));
- var payer=t.match(/(?:^|[.!?]\s+)([A-Za-z][A-Za-z'’-]{0,39})\s+paid\s+\$/i);
  var category=t.match(/\b(dinner|lunch|breakfast|rent|hotel|uber|taxi|groceries|electricity|internet|utilities|food|parking|tickets)\b/i);
- var complex=/\b(only|except|excluding|unequal|custom|birthday|cover|drinks?|alcohol|tax|tip|each|per person|percent|including|plus|minus|not|didn't|did not)\b|%|\b(?:and|but)\b/i.test(t);
- if(complex||amounts.length!==1||new Set(counts).size>1||counts.some(n=>n<2||n>50)||!(amounts[0]>0&&amounts[0]<=1000000))return null;
- return {amount:amounts[0],count:counts[0]||0,payer:payer&&!/^(i|we|he|she|they|someone)$/i.test(payer[1])?payer[1]:'',description:category?category[0][0].toUpperCase()+category[0].slice(1).toLowerCase():'Shared expense'};
+ var complex=/\b(only|except|excluding|unequal|custom|birthday|cover|drinks?|alcohol|tax|tip|each|per person|percent|including|plus|minus|not|didn't|did not|but)\b|%/i.test(t);
+ var number='(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)(?![\\d,]|\\.\\d)';
+ var paid=Array.from(t.matchAll(new RegExp('\\b([A-Za-z][A-Za-z’\\\'-]{0,39})\\s+paid\\s+\\$?\\s*'+number,'gi')));
+ var amounts=new Map();
+ var patterns=[new RegExp('\\$\\s*'+number,'g'),new RegExp('\\b(?:paid|split|cost|costs|total(?:\\s+(?:is|was|of))?|bill\\s+(?:is|was|of)|(?:dinner|rent|lunch|hotel)\\s+(?:is|was|cost))\\s+\\$?\\s*'+number,'gi'),new RegExp('\\b'+number+'\\s+dollars?\\b','gi')];
+ for(var re of patterns)for(var m of t.matchAll(re)){var pos=m.index+m[0].lastIndexOf(m[1]);amounts.set(pos,Number(m[1].replace(/,/g,'')))}
+ var values=Array.from(amounts.values());
+ // Reject unexplained numeric tokens rather than silently ignoring another expense.
+ var remainder=t.replace(/\b\d+\s+(?:people|friends|roommates|travelers|persons|of us)\b/gi,'');
+ var numeric=Array.from(remainder.matchAll(/\d+(?:,\d{3})*(?:\.\d+)?/g));
+ if(complex||values.length!==1||numeric.length!==1||paid.length>1||new Set(counts).size>1||counts.some(n=>n<2||n>50)||!(values[0]>0&&values[0]<=1000000))return null;
+ var payer=paid.length?paid[0][1]:'';if(/^(i|we|he|she|they|someone|and)$/i.test(payer))payer='';else if(payer===payer.toLowerCase())payer=payer.charAt(0).toUpperCase()+payer.slice(1);
+ return {amount:values[0],count:counts[0]||0,payer:payer,description:category?category[0][0].toUpperCase()+category[0].slice(1).toLowerCase():'Shared expense'};
 }
 function smartReset(){smartDraft=null;E('smartPreview').classList.add('hidden');E('smartStatus').textContent=''}
 E('smartText').oninput=smartReset;
 document.querySelectorAll('.smartExamples button').forEach(b=>b.onclick=function(){E('smartText').value=b.textContent;smartReset()});
-E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started');var t=E('smartText').value.trim();smartDraft=parseSmart(t);if(!smartDraft){E('smartStatus').textContent='I can currently read one simple expense with a dollar amount and optional group size or payer. For drinks, tips, multiple expenses or unequal shares, use the manual calculator or the dinner calculator above.';return}var d=smartDraft;E('smartDetails').textContent=d.description+' · '+money(d.amount)+' · '+(d.count?d.count+' people':'Group size not supplied')+' · '+(d.payer?'Paid by '+d.payer:'Payer not supplied')+'. Equal split suggested. '+(d.count?'Estimated share: '+money(d.amount/d.count)+'. ':'')+'Review before applying.';E('smartPreview').classList.remove('hidden')};
+E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started');var t=E('smartText').value.trim();smartDraft=parseSmart(t);if(!smartDraft){E('smartStatus').textContent='I can currently read one simple expense. Try “15 people for dinner and Jessica paid 669”. Include the total and group size if known. For drinks, tips, multiple expenses or unequal shares, use the manual calculator or the dinner calculator above.';return}var d=smartDraft;E('smartDetails').textContent=d.description+' · '+money(d.amount)+' · '+(d.count?d.count+' people':'Group size not supplied')+' · '+(d.payer?'Paid by '+d.payer:'Payer not supplied')+'. Equal split suggested; payer assumed to be part of the group. '+(d.count?'Estimated share: '+money(d.amount/d.count)+'. ':'')+'Review before applying.';E('smartPreview').classList.remove('hidden')};
 E('smartApply').onclick=function(){var d=smartDraft;if(!d)return;if(editing>=0||E('amount').value||E('description').value){if(!confirm('Replace the unsaved expense form? Saved expenses will stay unchanged.'))return}if(state.people.length&&d.count&&state.people.length!==d.count){E('smartStatus').textContent='Your existing group has a different number of people. Adjust the group manually before applying.';return}if(state.people.length&&d.payer&&!state.people.some(n=>n.toLowerCase()===d.payer.toLowerCase())){E('smartStatus').textContent='The payer is not in your existing group. Add or rename that person manually first.';return}if(!state.people.length){if(d.payer)state.people.push(d.payer);for(var i=state.people.length;i<d.count;i++)state.people.push('Person '+(i+1));}clearForm();renderTravelers();E('description').value=d.description;E('amount').value=d.amount;E('payer').value=state.people.find(n=>n.toLowerCase()===d.payer.toLowerCase())||'';E('payer').onchange();smartActive=true;smartEvent('smart_split_prefilled');smartReset();E('smartStatus').textContent='Details filled in below. Review the people, select who paid, check the split and tap Add expense. Placeholder names can be edited.';openManual('Smart Split details filled in. Review the people, choose who paid if needed, and tap Add expense.',true)};
 
 load();renderTravelers();renderExpenses();if(state.people.length||state.expenses.length||state.trip)openManual("Your saved split is ready to continue.",false)

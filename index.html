@@ -77,6 +77,13 @@ button:active{transform:translateY(1px)}
 .siteFooter{text-align:center;margin:28px 0 4px;color:var(--muted);font-size:13px}
 .siteFooter a{color:var(--accent-dark);font-weight:700;text-decoration:none}.siteFooter a:hover{text-decoration:underline}
 @media(max-width:520px){main{padding:16px 12px 40px}.hero{padding:24px 7px 12px}.stack{display:block}.stack>*{width:100%;margin-top:8px}.expenseTop{display:block}.actions{margin-top:8px}.card{padding:16px}}
+
+.smart{border:1px solid #a8cec5;background:linear-gradient(145deg,#fff,#eef8f5)}
+.smart textarea{width:100%;resize:vertical;min-height:105px;border:1px solid #b6d4ce;border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:white}
+.smartExamples{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.smartExamples button{font-size:12px;padding:7px 10px;color:var(--accent-dark)}
+.smartStatus{white-space:pre-wrap;margin:12px 0;line-height:1.5}.smartPreview{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+
+.entryHeading{text-align:center;margin:22px 0 8px;font-size:22px}.entryIntro{text-align:center;margin:0 0 12px}.entryOr{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px;font-weight:750;letter-spacing:.08em;margin:20px 0}.entryOr:before,.entryOr:after{content:"";height:1px;background:var(--line);flex:1}.manualChoice{background:#fff}.manualChoice p{margin:0 0 14px}.manualStart{width:100%;border:1px solid var(--accent);color:var(--accent-dark);font-weight:750}.manualStart:hover{background:var(--soft)}.manualNotice{padding:12px;border-radius:12px;background:var(--soft);margin:12px 0;color:var(--accent-dark)}.smartStatus:empty{display:none}.entryNumber{font-size:12px;font-weight:750;color:var(--accent-dark);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
 </style></head>
 <body><main>
 <header class="hero">
@@ -89,6 +96,22 @@ button:active{transform:translateY(1px)}
 <p class="sub">Sharing rent, utilities, or groceries with roommates? <a href="/roommate-expense-calculator.html" style="color:var(--accent-dark);font-weight:700">Try the Roommate Expense Calculator →</a></p>
 <p class="sub">Want tips for splitting shared dishes, tax, and birthday dinners? <a href="/dinner-bill-splitting-guide.html" style="color:var(--accent-dark);font-weight:700">Read our dinner splitting guide →</a></p>
 </header>
+<h2 class="entryHeading">Two ways to split your bill</h2><p class="sub entryIntro">Choose whichever works for you.</p>
+<section class="card smart" id="smartSplit">
+<div class="entryNumber">Option 1 · Smart Split</div>
+<h2>✨ Just describe it</h2><p class="sub">Tell us what happened in your own words. We’ll fill in the calculator for you.</p>
+<label for="smartText" class="hint">Describe your bill in your own words</label>
+<textarea id="smartText" maxlength="1000" placeholder="Sarah paid $120 for dinner for 4 people..."></textarea>
+<div class="smartExamples"><button type="button">Split $120 between 5 friends</button><button type="button">Sarah paid $120 for dinner for 4 people</button><button type="button">Split $2,400 rent between 3 roommates</button></div>
+<button id="smartParse" class="primary wide" type="button">✨ Fill in my calculator</button>
+<div id="smartStatus" class="smartStatus hint" role="status" aria-live="polite"></div>
+<div id="smartPreview" class="smartPreview hidden"><div id="smartDetails"></div><button id="smartApply" class="primary wide" type="button" style="margin-top:10px">Use these details</button></div>
+<p class="hint">Your description is processed on this device. Review the details before saving. No AI account needed.</p>
+</section>
+<div class="entryOr">OR</div>
+<section class="card manualChoice"><div class="entryNumber">Option 2 · Manual entry</div><h2>Enter expenses manually</h2><p class="sub">Add people, expenses and custom splits yourself. No description needed.</p><button type="button" id="manualToggle" class="manualStart" aria-expanded="false" aria-controls="manualCalculator">Start manual entry ↓</button></section>
+<div id="manualCalculator" class="hidden"><div id="manualNotice" class="manualNotice" role="status">Add your people and expenses below.</div>
+
 
 <section class="card">
 <h2>Your Trip</h2>
@@ -148,6 +171,7 @@ button:active{transform:translateY(1px)}
 <div class="clearArea"><button id="clearAll" type="button" class="clearBtn">Clear All &amp; Start Over</button></div>
 </section>
 
+</div>
 <footer class="siteFooter">Girl Split the Bill 💕 &nbsp;·&nbsp; <a href="/dinner-bill-calculator.html">Dinner Bill Calculator</a> &nbsp;·&nbsp; <a href="/roommate-expense-calculator.html">Roommate Expense Calculator</a> &nbsp;·&nbsp; <a href="/dinner-bill-splitting-guide.html">Dinner Splitting Guide</a> &nbsp;·&nbsp; <a href="/about.html">About</a></footer>
 </main>
 
@@ -250,7 +274,7 @@ function shareText(){
 function clearAll(){
  var rememberedVenmo=Object.assign({},state.venmo||{});
  if(!confirm("Start over?\n\nThis will remove the trip name, travelers, expenses and final split from this device. Saved Venmo handles will be kept."))return;
- state={trip:"",people:[],expenses:[],venmo:rememberedVenmo};editing=-1;
+ state={trip:"",people:[],expenses:[],venmo:rememberedVenmo};editing=-1;smartActive=false;smartReset();E("smartText").value="";
  E("trip").value="";E("result").textContent="Your settlement will appear here.";clearForm();renderTravelers();renderExpenses();save();
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -263,6 +287,7 @@ E("treatToggle").onchange=function(){E("treatArea").classList.toggle("hidden",!t
 E("calculate").onclick=function(){
  calculate();
  if(typeof gtag==="function")gtag("event","calculate_split");
+ if(smartActive&&state.expenses.length)smartEvent("smart_split_calculated");
 };
 E("copy").onclick=async function(){
  var t=shareText();
@@ -271,7 +296,8 @@ E("copy").onclick=async function(){
   if(navigator.clipboard){
    await navigator.clipboard.writeText(t);
    if(typeof gtag==="function")gtag("event","copy_summary",{detail_level:E("withDetails").checked?"calculation_details":"totals_only"});
-   alert("Copied!");
+   if(smartActive&&state.expenses.length)smartEvent("smart_split_shared");
+    alert("Copied!");
   }else alert("Press and hold the result to copy.");
  }catch(err){alert("Press and hold the result to copy.")}
 };
@@ -282,6 +308,7 @@ E("share").onclick=async function(){
  if(navigator.share){
   try{
    await navigator.share({title:title,text:body});
+    if(smartActive&&state.expenses.length)smartEvent("smart_split_shared");
    if(typeof gtag==="function")gtag("event","share_summary",{detail_level:E("withDetails").checked?"calculation_details":"totals_only"});
    return;
   }catch(err){if(err.name==="AbortError")return}
@@ -289,12 +316,35 @@ E("share").onclick=async function(){
  try{
   if(navigator.clipboard){
    await navigator.clipboard.writeText(body);
+    if(smartActive&&state.expenses.length)smartEvent("smart_split_shared");
    if(typeof gtag==="function")gtag("event","copy_summary",{source:"share_fallback"});
    alert("Summary copied! Paste it into Messages, WhatsApp, email, or another app.");
   }else alert("Sharing isn't supported in this browser. Press and hold the Final Split to copy it.");
  }catch(err){alert("Sharing isn't supported in this browser. Press and hold the Final Split to copy it.")}
 };
 
-load();renderTravelers();renderExpenses()
+
+var smartDraft=null,smartActive=false;
+function openManual(message,scroll){E('manualCalculator').classList.remove('hidden');E('manualToggle').setAttribute('aria-expanded','true');E('manualToggle').textContent='Hide calculator ↑';E('manualNotice').textContent=message||'Add your people and expenses below.';if(scroll)E('manualCalculator').scrollIntoView({behavior:'smooth',block:'start'})}
+E('manualToggle').onclick=function(){if(E('manualCalculator').classList.contains('hidden'))openManual('',true);else{E('manualCalculator').classList.add('hidden');this.setAttribute('aria-expanded','false');this.textContent='Continue manual entry ↓'}};
+
+function smartEvent(n){if(typeof gtag==='function')gtag('event',n)}
+function parseSmart(t){
+ var words={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+ var counts=Array.from(t.matchAll(/\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|friends|roommates|travelers|persons|of us)\b/gi)).map(m=>words[m[1].toLowerCase()]||Number(m[1]));
+ var amounts=Array.from(t.matchAll(/\$\s*(\d[\d,]*(?:\.\d{1,2})?)(?![\d.])/g)).map(m=>Number(m[1].replace(/,/g,'')));
+ var payer=t.match(/(?:^|[.!?]\s+)([A-Za-z][A-Za-z'’-]{0,39})\s+paid\s+\$/i);
+ var category=t.match(/\b(dinner|lunch|breakfast|rent|hotel|uber|taxi|groceries|electricity|internet|utilities|food|parking|tickets)\b/i);
+ var complex=/\b(only|except|excluding|unequal|custom|birthday|cover|drinks?|alcohol|tax|tip|each|per person|percent|including|plus|minus|not|didn't|did not)\b|%|\b(?:and|but)\b/i.test(t);
+ if(complex||amounts.length!==1||new Set(counts).size>1||counts.some(n=>n<2||n>50)||!(amounts[0]>0&&amounts[0]<=1000000))return null;
+ return {amount:amounts[0],count:counts[0]||0,payer:payer&&!/^(i|we|he|she|they|someone)$/i.test(payer[1])?payer[1]:'',description:category?category[0][0].toUpperCase()+category[0].slice(1).toLowerCase():'Shared expense'};
+}
+function smartReset(){smartDraft=null;E('smartPreview').classList.add('hidden');E('smartStatus').textContent=''}
+E('smartText').oninput=smartReset;
+document.querySelectorAll('.smartExamples button').forEach(b=>b.onclick=function(){E('smartText').value=b.textContent;smartReset()});
+E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started');var t=E('smartText').value.trim();smartDraft=parseSmart(t);if(!smartDraft){E('smartStatus').textContent='I can currently read one simple expense with a dollar amount and optional group size or payer. For drinks, tips, multiple expenses or unequal shares, use the manual calculator or the dinner calculator above.';return}var d=smartDraft;E('smartDetails').textContent=d.description+' · '+money(d.amount)+' · '+(d.count?d.count+' people':'Group size not supplied')+' · '+(d.payer?'Paid by '+d.payer:'Payer not supplied')+'. Equal split suggested. '+(d.count?'Estimated share: '+money(d.amount/d.count)+'. ':'')+'Review before applying.';E('smartPreview').classList.remove('hidden')};
+E('smartApply').onclick=function(){var d=smartDraft;if(!d)return;if(editing>=0||E('amount').value||E('description').value){if(!confirm('Replace the unsaved expense form? Saved expenses will stay unchanged.'))return}if(state.people.length&&d.count&&state.people.length!==d.count){E('smartStatus').textContent='Your existing group has a different number of people. Adjust the group manually before applying.';return}if(state.people.length&&d.payer&&!state.people.some(n=>n.toLowerCase()===d.payer.toLowerCase())){E('smartStatus').textContent='The payer is not in your existing group. Add or rename that person manually first.';return}if(!state.people.length){if(d.payer)state.people.push(d.payer);for(var i=state.people.length;i<d.count;i++)state.people.push('Person '+(i+1));}clearForm();renderTravelers();E('description').value=d.description;E('amount').value=d.amount;E('payer').value=state.people.find(n=>n.toLowerCase()===d.payer.toLowerCase())||'';E('payer').onchange();smartActive=true;smartEvent('smart_split_prefilled');smartReset();E('smartStatus').textContent='Details filled in below. Review the people, select who paid, check the split and tap Add expense. Placeholder names can be edited.';openManual('Smart Split details filled in. Review the people, choose who paid if needed, and tap Add expense.',true)};
+
+load();renderTravelers();renderExpenses();if(state.people.length||state.expenses.length||state.trip)openManual("Your saved split is ready to continue.",false)
 })();
 </script></body></html>

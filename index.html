@@ -349,12 +349,17 @@ function activityName(description,count){
 }
 function suggestActivity(name){if(name&&!E('trip').value.trim()&&!state.expenses.length)E('trip').value=name;}
 function parseSmart(t){
+ // Protect numbered participant labels from amount and count recognition.
+ var numbered=[];t=t.replace(/\bPerson\s+(\d+)\b/gi,function(_,n){var token='Placeholder'+String.fromCharCode(65+numbered.length);numbered.push([token,'Person '+n]);return token;});
+ var standaloneTip=/\b(?:paid\s+(?:for\s+)?(?:all\s+(?:of\s+)?)?(?:the\s+)?tip|paid\s+\$?\s*[\d,.]+\s*(?:dollars?\s+)?for\s+(?:the\s+)?tip)\b/i.test(t)&&! /\b(?:dinner|lunch|breakfast|bill|plus|including|tax)\b/i.test(t);
+ if(standaloneTip)t=t.replace(/\bpaid\s+(?:for\s+)?(?:all\s+(?:of\s+)?)?(?:the\s+)?tip\s+/i,'paid ');
+
  var words={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
  var counts=Array.from(t.matchAll(/\b(\d+|two|three|four|five|six|seven|eight|nine|ten)\s+(?:people|friends|roommates|travelers|persons|attendees|guests|of us)\b/gi)).map(m=>words[m[1].toLowerCase()]||Number(m[1]));
  var mealCount=/\b(?:dinner|lunch|breakfast)\s+for\s+(\d+|two|three|four|five|six|seven|eight|nine|ten)\b/gi;
  for(var mc of t.matchAll(mealCount))counts.push(words[mc[1].toLowerCase()]||Number(mc[1]));
  var category=t.match(/\b(birthday dinner|dinner|lunch|breakfast|rent|hotel|uber|taxi|groceries|electricity|internet|utilities|food|parking|tickets)\b/i);
- var complex=/\b(only|except|excluding|unequal|custom|cover|drinks?|alcohol|tax|tip|each|per person|percent|including|plus|minus|not|didn't|did not|but)\b|%/i.test(t)||/\bbirthday\b/i.test(t.replace(/\bbirthday dinner\b/gi,''));
+ var complex=/\b(only|except|excluding|unequal|custom|cover|drinks?|alcohol|tax|tip|each|per person|percent|including|plus|minus|not|didn't|did not|but)\b|%/i.test(standaloneTip?t.replace(/\btip\b/gi,''):t)||/\bbirthday\b/i.test(t.replace(/\bbirthday dinner\b/gi,''));
  var number='(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)(?![\\d,]|\\.\\d)';
  var paid=Array.from(t.matchAll(new RegExp('\\b([A-Za-z][A-Za-z’\\\'-]{0,39})\\s+paid\\s+\\$?\\s*'+number,'gi')));
  var amounts=new Map();
@@ -366,7 +371,8 @@ function parseSmart(t){
  var numeric=Array.from(remainder.matchAll(/\d+(?:,\d{3})*(?:\.\d+)?/g));
  if(complex||values.length!==1||numeric.length!==1||paid.length>1||new Set(counts).size>1||counts.some(n=>n<2||n>50)||!(values[0]>0&&values[0]<=1000000))return null;
  var named=t.match(/\bpaid by\s+([A-Za-z][A-Za-z’'-]*)/i);var covered=t.match(/\b([A-Za-z][A-Za-z’'-]*)\s+(?:paid for|covered)\b/i);var payer=paid.length?paid[0][1]:named?named[1]:covered?covered[1]:'';if(/^(i|we|he|she|they|someone|and)$/i.test(payer))payer='';else if(payer===payer.toLowerCase())payer=payer.charAt(0).toUpperCase()+payer.slice(1);
- var description=category?category[0][0].toUpperCase()+category[0].slice(1).toLowerCase():'Shared expense';
+ for(var pair of numbered)if(payer.toLowerCase()===pair[0].toLowerCase())payer=pair[1];
+ var description=standaloneTip?'Tip':category?category[0][0].toUpperCase()+category[0].slice(1).toLowerCase():'Shared expense';
  return {amount:values[0],count:counts[0]||0,payer:payer,description:description,activity:activityName(description,counts[0]||0)};
 }
 function parseBatch(text){
@@ -379,7 +385,7 @@ function parseBatch(text){
   var subset=clause.match(/\s+(?:shared by|split between|only for)\s+([A-Za-z’' -]+(?:,\s*[A-Za-z’' -]+)*)$/i);
   if(subset)clause=clause.slice(0,subset.index);
   clause=clause.replace(/\bpaid\s+another\s+/gi,'paid ');
-  var d=parseSmart(clause);if(!d||!d.payer)throw Error('Please specify who paid and one amount per expense. Separate expenses with a semicolon. Use manual entry for tips or custom shares.');
+  var d=parseSmart(clause);if(!d||!d.payer)throw Error('Please specify who paid and one amount per expense. Separate expenses with a semicolon. Use manual entry for combined bill-and-tip amounts or custom shares.');
   if(!people.length){if(!d.count)throw Error('Include the group size in your first expense.');people.push(d.payer);for(var i=1;i<d.count;i++)people.push('Person '+(i+1));}
   if(d.count&&d.count!==people.length)throw Error('The group size differs from your existing group. Adjust it manually first.');
   var payer=resolve(d.payer),parts=subset?subset[1].split(/\s*,\s*|\s+and\s+/i).map(n=>resolve(n.trim())):null;
@@ -413,4 +419,7 @@ E('smartApply').onclick=function(){var d=smartDraft;if(!d)return;if(editing>=0||
 load();renderTravelers();renderExpenses();if(state.people.length||state.expenses.length||state.trip)openManual("Your saved split is ready to continue.",false)
 })();
 function guideMark(el,needed=false){if(el)el.classList.add(needed?'guided-needed':'guided-filled')}function guideGo(el){if(!el)return;el.classList.add('guided-target');el.setAttribute('tabindex','-1');el.focus({preventScroll:true});requestAnimationFrame(()=>requestAnimationFrame(()=>{el.scrollIntoView({behavior:'auto',block:'start'});window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-16));}))}function guideClear(){document.querySelectorAll('.guided-filled,.guided-needed').forEach(el=>el.classList.remove('guided-filled','guided-needed'))}
-</script></body></html>
+</script><script>
+(function(){const limit=1500;function error(t){if(t.length>limit)return 'Please use at most 1,500 characters.';if(t.trim().split(/\s+/).length>250)return 'Please use at most 250 words.';if(t.split(/\r?\n/).length>30)return 'Please use at most 30 lines.';if(t.includes('\t'))return 'Spreadsheet tables are not supported. Describe up to 10 expenses at a time.';if(t.split(/;|\n|\band\s+(?=[A-Za-z][A-Za-z’\x27-]*\s+paid)/i).filter(x=>x.trim()).length>10)return 'Please enter up to 10 expenses at a time.';return '';}
+for(const [id,button] of [['smartText','smartParse'],['smartText','smartApply'],['moreSmart','moreParse']]){const el=document.getElementById(id),b=document.getElementById(button);if(!el||!b||el.dataset.limitReady)continue;el.dataset.limitReady='1';el.removeAttribute('maxlength');const note=document.createElement('p');note.style.cssText='font-size:13px;margin:4px 0 10px;';note.setAttribute('aria-live','polite');el.after(note);function show(msg){note.textContent=msg||el.value.length+' / 1,500 characters';note.style.color=msg?'#9a3412':'inherit';}show();el.addEventListener('input',()=>show(error(el.value)));el.addEventListener('paste',e=>{const text=e.clipboardData?.getData('text/plain');if(text==null)return;const next=el.value.slice(0,el.selectionStart)+text+el.value.slice(el.selectionEnd);const msg=error(next);if(msg){e.preventDefault();show(msg);}});b.addEventListener('click',e=>{const msg=error(el.value);if(msg){e.preventDefault();e.stopImmediatePropagation();show(msg);el.focus();}},true);}
+})();</script></body></html>

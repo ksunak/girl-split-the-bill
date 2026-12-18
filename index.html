@@ -314,6 +314,63 @@ button.primary:active,#share:active{transform:translateY(1px);}
 .brandSeason[data-season="winter"] .buddyAccessory:after{content:"";position:absolute;left:0;bottom:-1px;width:22px;height:3px;background:#91b4a4;border-radius:2px;}
 .brandSeason[data-season="winter"] .buddyEyes{top:7px;}
 .brandSeason[data-season="winter"] .buddyCheeks{background:#efb6ad;box-shadow:10px 0 #efb6ad;}
+
+/* Batch expense review: one reading column, compact amounts and optional attendee details. */
+#smartPreview.batchMode{border:0!important;background:transparent;padding:0;margin-top:13px}
+#smartPreview.batchMode #smartAssumption:empty{display:none}
+#smartDetails.batchReview,#moreReview.batchReview{
+ display:flex;flex-direction:column;align-items:stretch;gap:12px;
+ border:0!important;background:transparent;padding:0;border-radius:0;min-width:0;
+}
+#moreReview.batchReview{margin-top:16px}
+.batchReview .batchHeading{margin:0;font-size:18px;font-weight:750;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+.batchReview .batchItem{background:#f5f8f2;border:1px solid #dce6dc;border-radius:14px;padding:15px 14px;min-width:0}
+.batchReview .batchItemHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;margin:0 0 10px}
+.batchReview .batchExpenseName{font-size:15px;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.batchReview .batchTotal{font-size:25px;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--accent-dark);white-space:nowrap;line-height:1.2}
+.batchReview .batchMeta{margin:0 0 5px;font-size:14px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.batchReview .batchMeta strong{color:var(--ink);font-weight:650}
+.batchReview .batchPeople{margin:9px 0 0;padding:8px 0 0;border:0;border-top:1px solid #dce6dc;border-radius:0;background:transparent}
+.batchReview .batchPeople summary{font-size:13px;line-height:1.4;min-height:32px;padding:7px 0;color:var(--accent-dark);font-weight:650;cursor:pointer}
+.batchReview .batchNames{font-size:13px;line-height:1.5;margin:2px 0 4px;color:var(--muted);overflow-wrap:anywhere}
+.batchReview .batchRename{background:#faf6eb;padding:10px 12px;border-radius:10px;font-size:12px;color:#5f6253;line-height:1.45;overflow-wrap:anywhere}
+.batchReview .batchRename p{margin:0}
+.batchReview .batchRename p+p{margin:4px 0 0}
+.batchReview .batchConfirm{font-size:13px;font-weight:650;margin:12px 0 5px;line-height:1.4}
+.batchReview .batchChecklist{display:grid;grid-template-columns:minmax(0,1fr);gap:0;min-width:0}
+.batchReview .subsetChoice{padding:8px 0;min-height:36px;font-size:14px;overflow-wrap:anywhere}
+.batchReview .subsetChoice input{flex:0 0 auto}
+.batchReview .batchSave{display:block;width:100%;min-height:52px;max-width:100%;height:auto;align-self:stretch;padding:13px 12px;font-size:16px;line-height:1.35;margin:0;white-space:normal}
+@media(max-width:350px){.batchReview .batchItem{padding:12px}.batchReview .batchTotal{font-size:23px}}
+
+/* Results stay readable on small screens; disclosure state is independent of sharing. */
+.result .resultDisclosure{border:1px solid #dce5dc;border-radius:12px;background:white;padding:0;margin:3px 0;min-width:0;overflow:hidden}
+.result .resultDisclosure>summary{font-size:14px;font-weight:700;color:var(--accent-dark);padding:12px 13px;min-height:44px;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+.result .detailContent{padding:0 10px 10px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.result .detailExpense{border:1px solid #e0e8dd;background:#f6f8f3;border-radius:10px;padding:12px;min-width:0}
+.result .detailExpenseHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;margin-bottom:8px}
+.result .detailExpenseHead h3{font-size:14px;line-height:1.35;margin:0;font-weight:700;overflow-wrap:anywhere;min-width:0}
+.result .detailExpenseTotal{font-size:22px;line-height:1.25;font-weight:750;letter-spacing:-.035em;white-space:nowrap;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+.result .detailValueRow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;padding:4px 0;font-size:13px;line-height:1.4;min-width:0}
+.result .detailValueLabel{color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.result .detailValueAmount{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+.result .detailRows{border-bottom:1px solid #e0e8dd;margin-bottom:4px;padding-bottom:4px}
+.result .detailExpense .resultDisclosure{border:0;background:transparent;border-top:1px solid #dce5dc;border-radius:0;margin:5px 0 0}
+.result .detailExpense .resultDisclosure>summary{font-size:12px;padding:9px 0;min-height:36px}
+.result .detailNested{padding:0 0 5px}
+.result .detailNames{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 5px}
+.result .detailName{background:white;border:1px solid #e0e8dd;border-radius:7px;padding:4px 7px;max-width:100%;overflow-wrap:anywhere;font-size:12px}
+.result .detailGift{background:#f8f2e5;border:1px solid #eee1c4;border-radius:8px;padding:9px 10px;margin-top:7px;min-width:0}
+.result .detailGiftTitle{font-size:13px;overflow-wrap:anywhere;color:#5d5947}
+.result .detailGiftMeta{font-size:12px;line-height:1.45;color:#74705b;margin:3px 0 0}
+.result .detailGift .resultDisclosure{border-top-color:#eadfc8}
+.result .balanceRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #e4ebe2;min-width:0}
+.result .balanceRow:last-child{border-bottom:0}
+.result .balanceWho{display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0;overflow-wrap:anywhere}
+.result .balanceStatus{font-size:12px;color:var(--muted);font-weight:400}
+.result .balanceAmount{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.result .balanceReceive{color:var(--accent-dark)}
+.result .resultBrand{font-size:11px;margin-top:3px}
 </style></head>
 <body><main>
 <header class="hero">
@@ -473,8 +530,8 @@ function buildSummary(){
  var trip=E("trip").value.trim(),friendly=trip?("Hi! Here is the final split for "+trip+" 💕"):("Hi! Here is your final split 💕");
  return friendly+"\n\nFinal Split — Simplified Payments\n"+"Payments are netted across all expenses to reduce unnecessary money transfers.\n\n"+(lines.length?lines.join("\n"):"Everyone is settled up!")+"\n\n✨ Split yours at GirlSplitTheBill.com";
 }
-function buildDetailedSummary(){
- var summary=buildSummary(),details=[],bal={};
+function buildDetailData(){
+ var details=[],bal={};
  for(var p=0;p<state.people.length;p++)bal[state.people[p]]=0;
  for(var i=0;i<state.expenses.length;i++){
   var e=state.expenses[i],total=Number(e.amount||0)+Number(e.tip||0),parts=e.participants||[];
@@ -493,7 +550,10 @@ function buildDetailedSummary(){
   if(i<state.expenses.length-1)details.push("");
  }
  var tripBal=[];for(var n in bal){if(bal[n]>.005)tripBal.push(n+" should receive "+money(bal[n]));else if(bal[n]<-.005)tripBal.push(n+" owes "+money(-bal[n]));else tripBal.push(n+" is settled");}
- return summary+(details.length?"\n\nCalculation Details\n"+details.join("\n"):"")+(tripBal.length?"\n\nIndividual Balances\n"+tripBal.join("\n"):"");
+ return {details:details,tripBal:tripBal,balances:bal};
+}
+function buildDetailedSummary(){
+ var data=buildDetailData();return buildSummary()+(data.details.length?"\n\nCalculation Details\n"+data.details.join("\n"):"")+(data.tripBal.length?"\n\nIndividual Balances\n"+data.tripBal.join("\n"):"");
 }
 function shareText(){
  var t=E("withDetails").checked?buildDetailedSummary():buildSummary();
@@ -503,34 +563,81 @@ function shareText(){
  return t+"\n\n"+brand;
 }
 
+function resultEl(tag,cls,value){var n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
+function resultValueRow(label,value,cls){
+ var row=resultEl('div','detailValueRow'+(cls?' '+cls:''));
+ row.append(resultEl('span','detailValueLabel',label),resultEl('strong','detailValueAmount',value));return row;
+}
+function resultDisclosure(title,bodyClass,id){
+ var d=resultEl('details','resultDisclosure');if(id)d.id=id;
+ d.append(resultEl('summary','',title));var body=resultEl('div',bodyClass||'detailContent');d.append(body);return {root:d,body:body};
+}
+function renderCalculationDetails(openState){
+ var section=resultDisclosure('Calculation details · '+state.expenses.length+(state.expenses.length===1?' expense':' expenses'),'detailContent','resultCalcDetails');
+ section.root.open=!!openState;
+ state.expenses.forEach(function(e){
+  var bill=Number(e.amount||0),tip=Number(e.tip||0),total=bill+tip,parts=e.participants||[];
+  var card=resultEl('article','detailExpense'),head=resultEl('div','detailExpenseHead');
+  head.append(resultEl('h3','',e.description||'Shared expense'),resultEl('strong','detailExpenseTotal',money(total)));card.append(head);
+  if(tip>0){var moneyRows=resultEl('div','detailRows');moneyRows.append(resultValueRow('Bill',money(bill)),resultValueRow('Tip',money(tip)));card.append(moneyRows);}
+  card.append(resultValueRow('Paid by',e.payer),resultValueRow('Shared by',parts.length+(parts.length===1?' person':' people')));
+  if(e.splitMode==='custom'){
+   var custom=resultDisclosure('View custom shares','detailNested');
+   parts.forEach(function(n){custom.body.append(resultValueRow(n,money(Number((e.customShares||{})[n]||0))));});card.append(custom.root);
+  }else if(parts.length)card.append(resultValueRow(e.special?'Base share':'Equal share',money(total/parts.length)+' each'));
+  var names=resultDisclosure('View '+parts.length+(parts.length===1?' person':' people'),'detailNames');
+  parts.forEach(function(n){names.body.append(resultEl('span','detailName',n));});card.append(names.root);
+  if(e.special){
+   var box=resultEl('div','detailGift'),contributors=Object.keys(e.extras||{}).filter(function(n){return Number(e.extras[n]||0)>0;});
+   box.append(resultEl('strong','detailGiftTitle','Helping cover '+e.special));
+   if(contributors.length){
+    var first=Number(e.extras[contributors[0]]),same=contributors.every(function(n){return Number(e.extras[n])===first;});
+    box.append(resultEl('p','detailGiftMeta',contributors.length+(contributors.length===1?' contributor':' contributors')+(same?' · '+money(first)+' each':'')));
+    var extra=resultDisclosure('View contributions','detailNested');
+    contributors.forEach(function(n){extra.body.append(resultValueRow(n,'+'+money(Number(e.extras[n]||0))));});box.append(extra.root);
+   }
+   card.append(box);
+  }
+  section.body.append(card);
+ });return section.root;
+}
+function renderIndividualBalances(data,openState){
+ var names=Object.keys(data.balances),section=resultDisclosure('Individual balances · '+names.length+(names.length===1?' person':' people'),'detailContent','resultBalanceDetails');section.root.open=!!openState;
+ var list=resultEl('div','balanceList');
+ names.forEach(function(n){
+  var v=data.balances[n],row=resultEl('div','balanceRow');
+  var who=resultEl('div','balanceWho');who.append(resultEl('strong','',n),resultEl('span','balanceStatus',v>.005?'Should receive':v<-.005?'Owes':'Settled'));
+  row.append(who,resultEl('strong','balanceAmount'+(v>.005?' balanceReceive':''),money(Math.abs(v)>.005?Math.abs(v):0)));list.append(row);
+ });section.body.append(list);return section.root;
+}
 function renderResult(){
- var output=E("result"),t=shareText(),lines=t.split("\n"),fragment=document.createDocumentFragment(),inPayments=false;
+ var output=E("result"),oldCalc=E('resultCalcDetails'),oldBalances=E('resultBalanceDetails'),calcOpen=oldCalc&&oldCalc.open,balancesOpen=oldBalances&&oldBalances.open;
+ var t=buildSummary(),lines=t.split("\n"),fragment=document.createDocumentFragment(),inPayments=false;
  lines.forEach(function(line,i){
-  if(i)fragment.append(document.createTextNode("\n"));
-  if(!line)return;
-  var el=document.createElement("div");
+  if(!line||line.startsWith("✨ Split yours"))return;
+  var el=resultEl("div","",line);
   var payment=line.match(/^(.+ owes .+?) (\$\d+\.\d{2})( — Venmo: .+)?$/);
   if(line==="Final Split — Simplified Payments"){el.className="resultSectionLabel";inPayments=true;}
-  else if(line==="Calculation Details"||line==="Individual Balances"){el.className="resultSectionLabel";inPayments=false;}
   else if(inPayments&&payment){
-   el.className="paymentRow";var who=document.createElement("span"),amount=document.createElement("strong");
-   who.className="paymentWho";who.textContent=payment[1];amount.className="paymentAmount";amount.textContent=payment[2];el.append(who,document.createTextNode(" "),amount);
-   if(payment[3]){var venmo=document.createElement("span");venmo.className="paymentVenmo";venmo.textContent=payment[3];el.append(venmo);}
-   fragment.append(el);return;
+   el.className="paymentRow";el.textContent="";
+   el.append(resultEl("span","paymentWho",payment[1]),resultEl("strong","paymentAmount",payment[2]));
+   if(payment[3])el.append(resultEl("span","paymentVenmo",payment[3]));fragment.append(el);return;
   }else if(i===0)el.className="resultGreeting";
-  else if(line.startsWith("Payments are netted")||line.startsWith("✨ Split yours"))el.className="resultSmall";
+  else if(line.startsWith("Payments are netted"))el.className="resultSmall";
   else el.className="resultDetail";
-  el.textContent=line;fragment.append(el);
+  fragment.append(el);
  });
+ if(state.expenses.length){fragment.append(renderCalculationDetails(calcOpen),renderIndividualBalances(buildDetailData(),balancesOpen));}
+ fragment.append(resultEl('div','resultSmall resultBrand','✨ Split yours at GirlSplitTheBill.com'));
  output.replaceChildren(fragment);
 }
 
 function clearAll(){
  var rememberedVenmo=Object.assign({},state.venmo||{});
- if(!confirm("Start over?\n\nThis will remove the group name, people, expenses and final split from this device. Saved Venmo handles will be kept."))return;
+ if(!confirm("Start over?\n\nThis will remove the group name, people, expenses and final split from this device. Saved Venmo handles will be kept."))return false;
  state={trip:"",people:[],expenses:[],venmo:rememberedVenmo};editing=-1;smartActive=false;smartReset();E("smartText").value="";E("smartText").dispatchEvent(new Event("input"));
  E("trip").value="";E("totalsOnly").checked=true;E("withDetails").checked=false;E("shareOptionLabel").textContent="Share options · Totals only";E("result").textContent="Your settlement will appear here.";clearForm();renderTravelers();renderExpenses();save();
- setStage("start");E("groupCard").open=false;window.scrollTo({top:0,behavior:"smooth"});
+ setStage("start");E("groupCard").open=false;window.scrollTo({top:0,behavior:"smooth"});return true;
 }
 
 function calculate(){var summary=buildSummary();renderResult();save();return summary}
@@ -768,7 +875,7 @@ function parseBatch(text){
   var subset=clause.match(/\s+(?:shared by|split between|only for)\s+([A-Za-z’' -]+(?:,\s*[A-Za-z’' -]+)*)$/i);
   if(subset)clause=clause.slice(0,subset.index);
   clause=clause.replace(/\bpaid\s+another\s+/gi,'paid ');
-  var d=parseSmart(clause);if(d&&d.needsPayerChoice)throw Error('Please specify whether '+d.payer+' shared this expense too, or enter this expense separately.');if(!d||!d.payer)throw Error('Please specify who paid and one amount per expense. Separate expenses with a semicolon. Use manual entry for combined bill-and-tip amounts or custom shares.');
+  var d=parseSmart(clause);if(d&&d.needsPayerChoice)throw Error((d.payer==='Me'?'Did you':'Did '+d.payer)+' share this expense too? Enter that detail, or enter this expense separately.');if(d&&!d.payer)throw Error('Who paid? Add the payer’s name to this expense.');if(!d)throw Error('Try one amount and payer per expense. For a complex split, use manual entry.');
   if(!people.length){if(!d.count)throw Error('Include the group size in your first expense.');if(d.names)people=d.names.slice();else{people.push(d.payer);for(var i=1;i<d.count;i++)people.push('Person '+(i+1));}}
   if(d.count&&d.count!==people.length)throw Error('The group size differs from your existing group. Adjust it manually first.');
   if(d.names&&!d.names.every(n=>people.some(p=>p.toLowerCase()===n.toLowerCase())))throw Error('The names differ from your saved group. Review your group first.');
@@ -781,19 +888,39 @@ function parseBatch(text){
  return {people,renames,items};
 }
 function batchReview(input,status,review){
- review.classList.remove('guided-review');review.textContent='';status.textContent='';var batch;try{batch=parseBatch(input.value)}catch(e){status.textContent=e.message;return;}
- var snapshot=JSON.stringify(state.people);var heading=document.createElement('p');heading.textContent='Review '+batch.items.length+' expense(s) before adding:';review.append(heading);
- batch.renames.forEach(r=>{var p=document.createElement('p');p.textContent=r[0]+' will be renamed '+r[1]+' in all existing expenses.';review.append(p)});
- var checks=[];batch.items.forEach(e=>{var p=document.createElement('p');p.textContent=e.description+' — '+money(e.amount)+' · '+e.payer+' paid · '+(e.requiredCount?'Select '+e.requiredCount+' people ('+money(e.amount/e.requiredCount)+' each)':'Shared by '+e.participants.join(', '));review.append(p);if(e.requiredCount){var hint=document.createElement('p');hint.textContent='Confirm who shared this expense, including whether the payer shared it.';review.append(hint);var required=e.participants.slice(), inputs=[];batch.people.forEach(n=>{var l=document.createElement('label');l.className='subsetChoice';var c=document.createElement('input');c.type='checkbox';c.value=n;c.checked=required.includes(n);c.disabled=c.checked;inputs.push(c);l.append(c,document.createTextNode(n));review.append(l)});checks.push({e,inputs});}});
- var b=document.createElement('button');b.className='primary wide';b.textContent='Save expenses & update split';review.append(b);review.classList.add('guided-review');guideGo(review);b.onclick=function(){
+ review.classList.remove('guided-review','batchReview');review.textContent='';status.textContent='';var batch;try{batch=parseBatch(input.value)}catch(e){status.textContent=e.message;if(review.id==='smartDetails'){E('smartPreview').classList.add('hidden');E('smartPreview').classList.remove('batchMode');}return;}
+ review.classList.add('batchReview');if(review.id==='smartDetails')E('smartPreview').classList.add('batchMode');
+ var snapshot=JSON.stringify(state.people);
+ function el(tag,cls,content){var n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;}
+ var heading=el('h3','batchHeading',batch.items.length===1?'Review your expense':'Review '+batch.items.length+' expenses');review.append(heading);
+ var checks=[];
+ batch.items.forEach(e=>{
+  var card=el('div','batchItem'),top=el('div','batchItemHead');
+  top.append(el('span','batchExpenseName',e.description),el('strong','batchTotal',money(e.amount)));card.append(top);
+  var payer=el('p','batchMeta','Paid by ');payer.append(el('strong','',e.payer));card.append(payer);
+  var count=e.requiredCount||e.participants.length;
+  var shares=el('p','batchMeta',e.requiredCount?'Select '+count+' people':'Shared by '+count+(count===1?' person':' people'));
+  shares.append(document.createTextNode(' · '),el('strong','',money(e.amount/count)+' each'));card.append(shares);
+  if(e.requiredCount){
+   card.append(el('p','batchConfirm','Confirm who shared this expense.'));
+   var required=e.participants.slice(),inputs=[],list=el('div','batchChecklist');
+   batch.people.forEach(n=>{var l=el('label','subsetChoice');var c=document.createElement('input');c.type='checkbox';c.value=n;c.checked=required.includes(n);c.disabled=c.checked;inputs.push(c);l.append(c,document.createTextNode(n));list.append(l)});
+   card.append(list);checks.push({e,inputs});
+  }else{
+   var people=el('details','batchPeople');people.append(el('summary','','View '+count+(count===1?' person':' people')),el('p','batchNames',e.participants.join(', ')));card.append(people);
+  }
+  review.append(card);
+ });
+ if(batch.renames.length){var changes=el('div','batchRename');changes.append(el('p','','Name '+(batch.renames.length===1?'update':'updates')+' (also applies to saved expenses)'));batch.renames.forEach(r=>changes.append(el('p','',r[0]+' → '+r[1])));review.append(changes);}
+ var b=el('button','primary wide batchSave','Save expenses & update split');b.type='button';review.append(b);guideGo(review);b.onclick=function(){
  for(var check of checks){var chosen=check.inputs.filter(c=>c.checked).map(c=>c.value);if(chosen.length!==check.e.requiredCount){status.textContent='Select exactly '+check.e.requiredCount+' people before saving.';alert(status.textContent);return;}check.e.participants=chosen;} if(snapshot!==JSON.stringify(state.people)){status.textContent='Group changed. Review again.';review.textContent='';return;}
  if(editing>=0||E('description').value||E('amount').value||E('tip').value||E('payer').value){status.textContent='Finish or cancel your manual expense first.';return;}
  batch.renames.forEach(([old,nu])=>{state.expenses.forEach(e=>{if(e.payer===old)e.payer=nu;e.participants=e.participants.map(n=>n===old?nu:n);if(e.special===old)e.special=nu;for(var key of ['extras','customShares'])if(e[key]&&Object.prototype.hasOwnProperty.call(e[key],old)){e[key][nu]=e[key][old];delete e[key][old]}});if(Object.prototype.hasOwnProperty.call(state.venmo,old)){state.venmo[nu]=state.venmo[old];delete state.venmo[old]}});
- suggestActivity(activityName(batch.items[0].description,batch.people.length));state.people=batch.people;batch.items.forEach(e=>delete e.requiredCount);state.expenses.push(...batch.items);smartActive=true;clearForm();renderTravelers();renderExpenses();save();openManual('Expenses added. Edit any saved expense to adjust details.',false);calculate();smartEvent('smart_split_calculated');smartEvent('calculate_split');input.value='';input.dispatchEvent(new Event('input'));review.classList.remove('guided-review');review.textContent='';status.textContent='Expenses added. Your combined split is ready.';setStage('result');guideGo(E('finalSplit'));
+ suggestActivity(activityName(batch.items[0].description,batch.people.length));state.people=batch.people;batch.items.forEach(e=>delete e.requiredCount);state.expenses.push(...batch.items);smartActive=true;clearForm();renderTravelers();renderExpenses();save();openManual('Expenses added. Edit any saved expense to adjust details.',false);calculate();smartEvent('smart_split_calculated');smartEvent('calculate_split');input.value='';input.dispatchEvent(new Event('input'));review.classList.remove('guided-review','batchReview');review.textContent='';status.textContent='Expenses added. Your combined split is ready.';setStage('result');guideGo(E('finalSplit'));
  };
 }
-E('moreParse').onclick=function(){batchReview(E('moreSmart'),E('moreStatus'),E('moreReview'))};E('moreSmart').oninput=function(){E('moreReview').textContent='';E('moreStatus').textContent=''};
-function smartReset(){E('smartChoice').classList.add('hidden');E('smartChoice').textContent='';E('smartFilledNotice').classList.add('hidden');smartDraft=null;E('smartPreview').classList.add('hidden');E('smartStatus').textContent=''}
+E('moreParse').onclick=function(){var d=parseSmart(E('moreSmart').value);if(d&&!d.payer&&(!d.count||d.count===state.people.length)){smartDraft=d;E('smartApply').onclick();return;}if(d&&!d.payer&&d.count!==state.people.length){E('moreStatus').textContent='This expense is for '+d.count+' people, but your group has '+state.people.length+'. Enter it manually to choose who shared it.';return;}batchReview(E('moreSmart'),E('moreStatus'),E('moreReview'))};E('moreSmart').oninput=function(){E('moreReview').classList.remove('batchReview');E('moreReview').textContent='';E('moreStatus').textContent=''};
+function smartReset(){E('smartDetails').classList.remove('batchReview');E('smartPreview').classList.remove('batchMode');E('smartChoice').classList.add('hidden');E('smartChoice').textContent='';E('smartFilledNotice').classList.add('hidden');smartDraft=null;E('smartPreview').classList.add('hidden');E('smartStatus').textContent=''}
 E('smartText').oninput=smartReset;
 document.querySelectorAll('.smartExamples button').forEach(b=>b.onclick=function(){E('smartText').value=b.textContent;E('smartText').dispatchEvent(new Event('input'))});
 function askWhoShared(d){
@@ -811,8 +938,30 @@ function askWhoShared(d){
  });
  E('smartApply').classList.add('hidden');E('smartAssumption').textContent='Choose who should split the bill equally.';E('smartStatus').textContent='';guideGo(box);
 }
-E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started');var t=E('smartText').value.trim();if(state.expenses.length&&!(parseSmart(t)||{}).needsPayerChoice||!parseSmart(t)&&(/;|\n|\.(?=\s+[A-Za-z])|\band\s+[A-Za-z][A-Za-z’'-]*\s+paid\b/i.test(normalizeSmart(t)))){E('smartPreview').classList.remove('hidden');E('smartApply').classList.add('hidden');E('smartAssumption').textContent='';batchReview(E('smartText'),E('smartStatus'),E('smartDetails'));return;}E('smartApply').classList.remove('hidden');smartDraft=parseSmart(t);if(!smartDraft){E('smartStatus').textContent=/^paid\b/i.test(t)?'Who paid? Add “I paid” or the payer’s name to your description.':'I couldn’t confidently fill this in. Try adding the total, who paid and how many shared it. For a more complex split, choose Enter expenses myself.';return}var d=smartDraft;var facts=E('smartDetails');facts.textContent='';[['Activity',E('trip').value.trim()||d.activity||'Optional'],['Expense',d.description],['Total bill',money(d.amount)],['People',d.names?d.names.join(', '):d.count||'Not supplied'],['Paid by',d.payer||'Not supplied'],['Split method','Equal'],['Per person',d.needsPayerChoice?'Confirm below':d.count?money(d.amount/d.count):'Not available']].forEach(function(pair){var cell=document.createElement('div');cell.className='smartFact';var label=document.createElement('span');label.textContent=pair[0];var value=document.createElement('strong');value.textContent=pair[1];cell.append(label,value);facts.appendChild(cell)});E('smartAssumption').textContent='Equal split assumes the payer is included. Fill the calculator, review highlighted fields, then add the expense to calculate.';E('smartStatus').textContent='Details recognized. Tap Fill calculator & review below to continue.';E('smartApply').textContent='Fill calculator & review';E('smartPreview').classList.remove('hidden');if(d.needsPayerChoice){askWhoShared(d);return}E('smartApply').click()};
-E('smartApply').onclick=function(){var d=smartDraft;if(!d||d.needsPayerChoice)return;if(editing>=0||E('amount').value||E('description').value){if(!confirm('Replace the unsaved expense form? Saved expenses will stay unchanged.'))return}if(state.people.length&&d.count&&!d.participants&&state.people.length!==d.count){E('smartStatus').textContent='Your existing group has a different number of people. Adjust the group manually before applying.';return}if(state.people.length&&d.payer&&!state.people.some(n=>n.toLowerCase()===d.payer.toLowerCase())){E('smartStatus').textContent='The payer is not in your existing group. Add or rename that person manually first.';return}if(state.people.length&&d.names&&!d.names.every(n=>state.people.some(p=>p.toLowerCase()===n.toLowerCase()))){E('smartStatus').textContent='The names differ from your current group. Review your group before continuing.';return}if(!state.people.length){if(d.names)state.people=d.names.slice();else{if(d.payer)state.people.push(d.payer);for(var i=state.people.length;i<d.count;i++)state.people.push('Person '+(i+1));}}suggestActivity(d.activity);clearForm();renderTravelers();E('description').value=d.description;E('amount').value=d.amount;E('payer').value=state.people.find(n=>n.toLowerCase()===d.payer.toLowerCase())||'';if(typeof E('payer').onchange==='function')E('payer').onchange();if(d.participants){renderParticipants(d.participants.map(n=>state.people.find(p=>p.toLowerCase()===n.toLowerCase())||n));E('advanced').open=d.participants.length!==state.people.length;}smartActive=true;smartEvent('smart_split_prefilled');smartReset();openManual('Review your expense before calculating.',false);E('groupCard').open=!!d.names||!d.count||state.people.length<2;guideClear();['trip','description','amount'].forEach(id=>guideMark(E(id),!E(id).value));guideMark(E('payer'),!E('payer').value);guideMark(E('travelers'),state.people.length<2);E('reviewFilled').textContent=E('trip').value||'Expense recognized';E('reviewFilled').classList.remove('hidden');E('saveDock').classList.remove('hidden');E('smartFilledText').textContent=E('reviewFilled').textContent+'. '+(d.participants?'Shared by '+d.participants.join(', ')+'. ':'')+'Review the highlighted fields and tap Add expense & calculate.';E('smartFilledNotice').classList.remove('hidden');E('smartReviewLink').onclick=function(ev){ev.preventDefault();openManual('Review your expense, then add it to calculate.',false);guideGo(E('expenseHeading'));};document.activeElement.blur();guideGo(E('groupCard').open?E('groupCard'):E('expenseHeading'));};
+function askExistingGroup(d){
+ var box=E('smartChoice'),original=E('smartText').value;
+ box.textContent='';box.classList.remove('hidden');E('smartApply').classList.add('hidden');E('smartStatus').textContent='';
+ E('smartAssumption').textContent='Your saved split has '+state.people.length+' people, but this expense is for '+d.count+'.';
+ var heading=document.createElement('p');heading.style.fontWeight='750';heading.textContent='Is this a new split?';box.append(heading);
+ var start=document.createElement('button');start.type='button';start.className='primary wide';start.textContent='Start a new split for '+d.count;box.append(start);
+ start.onclick=function(){if(smartDraft!==d)return;if(clearAll()){E('smartText').value=original;E('smartText').dispatchEvent(new Event('input'));E('smartParse').click();}};
+ var existing=document.createElement('button');existing.type='button';existing.className='wide';existing.style.marginTop='8px';existing.textContent=d.count<=state.people.length?'Add to saved split':'View saved split';box.append(existing);
+ existing.onclick=function(){
+  if(smartDraft!==d)return;
+  if(d.count>state.people.length){setStage('result');guideGo(E('finalSplit'));return;}
+  box.textContent='';var h=document.createElement('p');h.style.fontWeight='750';h.textContent='Choose the '+d.count+' people who shared this expense.';box.append(h);
+  var list=document.createElement('div'),inputs=[],snapshot=JSON.stringify(state.people);
+  state.people.forEach(function(n){var l=document.createElement('label'),c=document.createElement('input');l.className='subsetChoice';c.type='checkbox';c.value=n;inputs.push(c);l.append(c,document.createTextNode(n));list.append(l);});box.append(list);
+  var note=document.createElement('p');note.className='hint';note.setAttribute('role','status');note.textContent='0 of '+d.count+' selected';box.append(note);
+  var next=document.createElement('button');next.type='button';next.className='primary wide';next.textContent='Continue to review';next.disabled=true;box.append(next);
+  inputs.forEach(c=>c.onchange=function(){var selected=inputs.filter(x=>x.checked).length;note.textContent=selected+' of '+d.count+' selected';next.disabled=selected!==d.count;});
+  next.onclick=function(){if(smartDraft!==d||JSON.stringify(state.people)!==snapshot)return;var chosen=inputs.filter(c=>c.checked).map(c=>c.value);if(chosen.length!==d.count)return;d.participants=chosen;E('smartApply').click();};
+  guideGo(box);
+ };
+ guideGo(box);
+}
+E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started');var t=E('smartText').value.trim(),parsed=parseSmart(t),groupMismatch=parsed&&parsed.count&&!parsed.names&&!parsed.participants&&state.people.length&&parsed.count!==state.people.length;if(state.expenses.length&&(!parsed||parsed.payer&&!parsed.needsPayerChoice&&!groupMismatch)||!parsed&&(/;|\n|\.(?=\s+[A-Za-z])|\band\s+[A-Za-z][A-Za-z’'-]*\s+paid\b/i.test(normalizeSmart(t)))){E('smartPreview').classList.remove('hidden');E('smartApply').classList.add('hidden');E('smartAssumption').textContent='';batchReview(E('smartText'),E('smartStatus'),E('smartDetails'));return;}E('smartApply').classList.remove('hidden');smartDraft=parsed;if(!smartDraft){E('smartStatus').textContent=/^paid\b/i.test(t)?'Who paid? Add “I paid” or the payer’s name to your description.':'I couldn’t confidently fill this in. Try adding the total, who paid and how many shared it. For a more complex split, choose Enter expenses myself.';return}var d=smartDraft;var facts=E('smartDetails');facts.textContent='';[['Activity',E('trip').value.trim()||d.activity||'Optional'],['Expense',d.description],['Total bill',money(d.amount)],['People',d.names?d.names.join(', '):d.count||'Not supplied'],['Paid by',d.payer||'Not supplied'],['Split method','Equal'],['Per person',d.needsPayerChoice?'Confirm below':d.count?money(d.amount/d.count):'Not available']].forEach(function(pair){var cell=document.createElement('div');cell.className='smartFact';var label=document.createElement('span');label.textContent=pair[0];var value=document.createElement('strong');value.textContent=pair[1];cell.append(label,value);facts.appendChild(cell)});E('smartAssumption').textContent='Equal split assumes the payer is included. Fill the calculator, review highlighted fields, then add the expense to calculate.';E('smartStatus').textContent='Details recognized. Tap Fill calculator & review below to continue.';E('smartApply').textContent='Fill calculator & review';E('smartPreview').classList.remove('hidden');if(d.needsPayerChoice){askWhoShared(d);return}if(groupMismatch){askExistingGroup(d);return}E('smartApply').click()};
+E('smartApply').onclick=function(){var d=smartDraft;if(!d||d.needsPayerChoice)return;if(editing>=0||E('amount').value||E('description').value){if(!confirm('Replace the unsaved expense form? Saved expenses will stay unchanged.'))return}if(state.people.length&&d.count&&!d.participants&&state.people.length!==d.count){E('smartStatus').textContent='Your existing group has a different number of people. Adjust the group manually before applying.';return}if(state.people.length&&d.payer&&!state.people.some(n=>n.toLowerCase()===d.payer.toLowerCase())){E('smartStatus').textContent='The payer is not in your existing group. Add or rename that person manually first.';return}if(state.people.length&&d.names&&!d.names.every(n=>state.people.some(p=>p.toLowerCase()===n.toLowerCase()))){E('smartStatus').textContent='The names differ from your current group. Review your group before continuing.';return}if(!state.people.length){if(d.names)state.people=d.names.slice();else{if(d.payer)state.people.push(d.payer);for(var i=state.people.length;i<d.count;i++)state.people.push('Person '+(i+1));}}suggestActivity(d.activity);clearForm();renderTravelers();E('description').value=d.description;E('amount').value=d.amount;E('payer').value=state.people.find(n=>n.toLowerCase()===d.payer.toLowerCase())||'';if(typeof E('payer').onchange==='function')E('payer').onchange();if(d.participants){renderParticipants(d.participants.map(n=>state.people.find(p=>p.toLowerCase()===n.toLowerCase())||n));E('advanced').open=d.participants.length!==state.people.length;}smartActive=true;smartEvent('smart_split_prefilled');smartReset();openManual('Review your expense before calculating.',false);if(d.participants)E('advanced').open=d.participants.length!==state.people.length;E('groupCard').open=!!d.names||!d.count||state.people.length<2;guideClear();['trip','description','amount'].forEach(id=>guideMark(E(id),!E(id).value));guideMark(E('payer'),!E('payer').value);guideMark(E('travelers'),state.people.length<2);E('reviewFilled').textContent=!d.payer?'Amount recognized — choose who paid':E('trip').value||'Expense recognized';E('reviewFilled').classList.remove('hidden');E('saveDock').classList.remove('hidden');E('smartFilledText').textContent=E('reviewFilled').textContent+'. '+(d.participants?'Shared by '+d.participants.join(', ')+'. ':'')+'Review the highlighted fields and tap Add expense & calculate.';E('smartFilledNotice').classList.remove('hidden');E('smartReviewLink').onclick=function(ev){ev.preventDefault();openManual('Review your expense, then add it to calculate.',false);guideGo(E('expenseHeading'));};document.activeElement.blur();guideGo(!d.payer&&state.people.length>=2?E('payer'):E('groupCard').open?E('groupCard'):E('expenseHeading'));};
 
 [E("totalsOnly"),E("withDetails")].forEach(function(el){el.onchange=function(){E("shareOptionLabel").textContent=E("withDetails").checked?"Share options · With details":"Share options · Totals only";if(state.expenses.length)renderResult()}});
 load();renderTravelers();renderExpenses();if(state.expenses.length){calculate();setStage("result")}else if(state.people.length||state.trip){openManual("Your saved group is ready to continue.",false);E("groupCard").open=true}else setStage("start")

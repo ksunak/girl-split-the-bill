@@ -371,6 +371,22 @@ button.primary:active,#share:active{transform:translateY(1px);}
 .result .balanceAmount{font-size:15px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
 .result .balanceReceive{color:var(--accent-dark)}
 .result .resultBrand{font-size:11px;margin-top:3px}
+
+/* Make placeholder renaming easy to discover without opening the whole group by default. */
+#groupCard>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.4;padding:8px 0;min-height:44px;cursor:pointer}
+#groupCard>summary>span:first-child{min-width:0}
+.groupRenameLabel{font-size:12px;font-weight:650;color:var(--accent-dark);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.payerLabelRow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.payerLabelRow>label{font-size:13px;color:#3b5147;font-weight:700}
+.editNamesQuick{font-size:13px;font-weight:650;color:var(--accent-dark);background:transparent;border:0;padding:5px 0;text-decoration:underline;text-underline-offset:3px;min-height:36px;white-space:nowrap}
+.nameHint{font-size:12px;color:var(--muted);margin:13px 0 3px;line-height:1.45}
+.travelerName{min-width:0;overflow-wrap:anywhere}
+.traveler .mini{font-size:12px;padding:8px 10px;white-space:nowrap}
+.traveler.renaming{flex-wrap:wrap;align-items:center}
+.traveler.renaming .inlineNameInput{width:100%;flex:1 1 100%;min-height:46px;font-size:16px;padding:10px 12px}
+.traveler.renaming .mini{flex:0 1 auto}
+.inlineNameError{color:#9a3412;font-size:12px;line-height:1.4;margin:0;flex:1 1 100%}
+.inlineNameError:empty{display:none}
 </style></head>
 <body><main>
 <header class="hero">
@@ -399,18 +415,18 @@ button.primary:active,#share:active{transform:translateY(1px);}
 <div id="manualCalculator" class="hidden"><button id="backStart" type="button" class="quiet">← Start screen</button><button id="backResults" type="button" class="quiet hidden">← Return to saved split</button><div id="manualNotice" class="manualNotice" role="status">Add your people and expenses below.</div>
 
 
-<details class="card" id="groupCard"><summary><strong>Your group</strong> <span class="hint" id="groupCount"></span></summary><div class="detailBody">
+<details class="card" id="groupCard"><summary><span><strong>Your group</strong> <span class="hint" id="groupCount"></span></span><span id="groupRenameLabel" class="groupRenameLabel hidden">Edit names</span></summary><div class="detailBody">
 <label for="trip" class="hint" style="display:block;margin-bottom:6px"><strong>Activity name (optional)</strong></label>
 <input id="trip" class="wide" placeholder="e.g. Dinner for 15, Weekend getaway">
 <label class="hint" style="display:block;margin-top:12px"><strong>Add a person</strong></label>
 <div class="row" style="margin-top:6px"><input id="travelerName" placeholder="Enter name"><button id="addTraveler" type="button" class="primary">+ Add</button></div>
-<div id="travelers"></div><details class="helpPanel" id="groupHelp"><summary>I’m lost</summary><div class="helpBody"><p><strong>Who belongs in this group?</strong> Add everyone who paid or shared any expense, even if they didn’t share every expense.</p><p><strong>Can I change the names?</strong> Tap Edit next to a person. The activity name is optional.</p><p>Continue to Review your expense below when your group is ready.</p></div></details></div>
+<p id="namesHint" class="nameHint hidden">Person 1, Person 2, etc. are placeholders. Tap Rename to use real names, or keep them as they are.</p><div id="travelers"></div><details class="helpPanel" id="groupHelp"><summary>I’m lost</summary><div class="helpBody"><p><strong>Who belongs in this group?</strong> Add everyone who paid or shared any expense, even if they didn’t share every expense.</p><p><strong>Can I change the names?</strong> Tap Rename next to a person. The activity name is optional.</p><p>Continue to Review your expense below when your group is ready.</p></div></details></div>
 </details>
 
 <section class="card" id="expenseCard">
 <h2 id="expenseHeading">Review your expense</h2><div id="reviewFilled" class="guided-step hidden" role="status"></div><div id="editBanner" class="editBanner hidden">Editing expense</div>
 <div class="row stack"><label class="field">Expense<input id="description" placeholder="e.g. Dinner"></label><label class="field">Bill amount ($)<input id="amount" type="number" inputmode="decimal" min="0" step=".01" placeholder="0.00"></label></div>
-<div class="field" style="margin-top:14px"><label for="payer">Who paid?</label><select id="payer" class="wide"><option value="">Select who paid</option></select></div>
+<div class="field" style="margin-top:14px"><div class="payerLabelRow"><label for="payer">Who paid?</label><button type="button" id="editNamesQuick" class="editNamesQuick hidden" aria-controls="groupCard">✎ Edit names</button></div><select id="payer" class="wide"><option value="">Select who paid</option></select></div>
 <p id="splitDefault" class="defaultNote" role="status"></p>
 <details id="advanced"><summary>Customize split</summary><div class="detailBody">
 <label class="field">Payer's Venmo (optional)<input id="venmo" placeholder="@name"></label>
@@ -476,16 +492,40 @@ function customVals(){var o={},x=document.querySelectorAll(".customShare");for(v
 
 function renderTravelers(){
  E("groupCount").textContent=state.people.length ? " · "+state.people.length+" people" : " · Add people";
+ E("groupRenameLabel").classList.toggle("hidden",!state.people.length);E("editNamesQuick").classList.toggle("hidden",!state.people.length);E("namesHint").classList.toggle("hidden",!state.people.some(n=>/^Person \d+$/i.test(n)));
  var b=E("travelers");b.innerHTML="";if(!state.people.length)b.innerHTML='<div class="empty">No people added yet.</div>';
  for(var i=0;i<state.people.length;i++){(function(ix){var r=document.createElement("div");r.className="traveler";var n=document.createElement("span");n.className="travelerName";n.textContent=state.people[ix];
- var ed=document.createElement("button");ed.className="mini";ed.textContent="Edit";ed.onclick=function(){renameTraveler(ix)};var rm=document.createElement("button");rm.className="mini danger";rm.textContent="Remove";rm.onclick=function(){removeTraveler(ix)};
+ var ed=document.createElement("button");ed.className="mini";ed.textContent="Rename";ed.type="button";ed.setAttribute("aria-label","Rename "+state.people[ix]);var rm=document.createElement("button");rm.className="mini danger";rm.type="button";rm.textContent="Remove";rm.onclick=function(){removeTraveler(ix)};ed.onclick=function(){beginRenameTraveler(ix,r,n,ed,rm)};
  r.appendChild(n);r.appendChild(ed);r.appendChild(rm);b.appendChild(r)})(i)}
  var p=E("payer"),old=p.value;p.innerHTML='<option value="">Select who paid</option>';for(i=0;i<state.people.length;i++){var o=document.createElement("option");o.value=state.people[i];o.textContent=state.people[i];p.appendChild(o)}if(state.people.indexOf(old)>=0)p.value=old;
  renderParticipants();save()
 }
 function addTraveler(){var n=E("travelerName").value.trim();if(!n)return;for(var i=0;i<state.people.length;i++)if(state.people[i].toLowerCase()===n.toLowerCase()){alert("That person is already in the group.");return}state.people.push(n);E("travelerName").value="";renderTravelers()}
-function renameTraveler(ix){var old=state.people[ix],nu=prompt("Edit person's name:",old);if(nu===null)return;nu=nu.trim();if(!nu||nu===old)return;for(var i=0;i<state.people.length;i++)if(i!==ix&&state.people[i].toLowerCase()===nu.toLowerCase()){alert("That name is already used.");return}
- state.people[ix]=nu;if(state.venmo[old]!==undefined){state.venmo[nu]=state.venmo[old];delete state.venmo[old]}for(i=0;i<state.expenses.length;i++){var e=state.expenses[i];if(e.payer===old)e.payer=nu;e.participants=e.participants.map(function(v){return v===old?nu:v});if(e.special===old)e.special=nu;if(e.extras&&e.extras[old]!==undefined){e.extras[nu]=e.extras[old];delete e.extras[old]}if(e.customShares&&e.customShares[old]!==undefined){e.customShares[nu]=e.customShares[old];delete e.customShares[old]}}renderTravelers();renderExpenses();if(state.expenses.length)calculate();else E("result").textContent="Your settlement will appear here."}
+function beginRenameTraveler(ix,row,name,rename,remove){
+ var old=state.people[ix],input=document.createElement('input'),error=document.createElement('p');
+ input.className='inlineNameInput';input.value=old;input.maxLength=80;input.setAttribute('aria-label','New name for '+old);
+ error.className='inlineNameError';error.setAttribute('role','status');
+ name.replaceWith(input);row.classList.add('renaming');rename.textContent='Save name';rename.setAttribute('aria-label','Save new name for '+old);remove.textContent='Cancel';remove.classList.remove('danger');
+ function cancel(){input.replaceWith(name);error.remove();row.classList.remove('renaming');rename.textContent='Rename';rename.setAttribute('aria-label','Rename '+old);remove.textContent='Remove';remove.classList.add('danger');remove.onclick=function(){removeTraveler(ix)};rename.onclick=function(){beginRenameTraveler(ix,row,name,rename,remove)};}
+ function commit(){var message=renameTraveler(ix,input.value);if(message){error.textContent=message;input.focus()}else if(input.value.trim()===old)cancel();}
+ rename.onclick=commit;remove.onclick=cancel;input.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();commit()}else if(ev.key==='Escape'){ev.preventDefault();cancel()}});row.append(error);input.focus();input.select();
+}
+function renameTraveler(ix,value){
+ var old=state.people[ix],nu=String(value||'').trim();
+ if(!nu)return 'Enter a name.';if(nu.length>80)return 'Use 80 characters or fewer.';if(nu===old)return '';
+ if(Object.prototype.hasOwnProperty.call(Object.prototype,nu))return 'Please choose a different name.';
+ for(var i=0;i<state.people.length;i++)if(i!==ix&&state.people[i].toLowerCase()===nu.toLowerCase())return 'That name is already used.';
+ // Preserve the pending expense (payer, membership, custom amounts, gifts) while a label changes.
+ function renamed(n){return n===old?nu:n}
+ function renamedMap(values){var result=Object.create(null);Object.keys(values||{}).forEach(k=>{result[renamed(k)]=values[k]});return result;}
+ var pendingPayer=renamed(E('payer').value),pendingPeople=selected().map(renamed),pendingTreated=renamed(E('treated').value),pendingCustom=renamedMap(customVals()),pendingExtras=Object.create(null);
+ document.querySelectorAll('.extra').forEach(input=>{pendingExtras[renamed(input.getAttribute('data-name'))]=parseFloat(input.value)||0;});
+ state.people[ix]=nu;
+ if(Object.prototype.hasOwnProperty.call(state.venmo,old)){state.venmo[nu]=state.venmo[old];delete state.venmo[old]}
+ for(i=0;i<state.expenses.length;i++){var e=state.expenses[i];if(e.payer===old)e.payer=nu;e.participants=e.participants.map(renamed);if(e.special===old)e.special=nu;if(e.extras&&Object.prototype.hasOwnProperty.call(e.extras,old)){e.extras[nu]=e.extras[old];delete e.extras[old]}if(e.customShares&&Object.prototype.hasOwnProperty.call(e.customShares,old)){e.customShares[nu]=e.customShares[old];delete e.customShares[old]}}
+ renderTravelers();E('payer').value=pendingPayer;renderParticipants(pendingPeople);if(mode()==='custom')renderCustom(pendingCustom);E('treated').value=pendingTreated;renderTreat(pendingExtras);
+ renderExpenses();if(state.expenses.length)calculate();else E('result').textContent='Your settlement will appear here.';return '';
+}
 function removeTraveler(ix){var n=state.people[ix];for(var i=0;i<state.expenses.length;i++)if(state.expenses[i].payer===n){alert(n+" paid a saved expense. Edit or delete that expense before removing them.");return}if(!confirm("Remove "+n+" from the group and any saved expenses they share?"))return;
  for(i=0;i<state.expenses.length;i++){var e=state.expenses[i];e.participants=e.participants.filter(function(v){return v!==n});if(e.special===n){e.special="";e.extras={}}if(e.extras)delete e.extras[n];if(e.customShares)delete e.customShares[n]}delete state.venmo[n];state.people.splice(ix,1);renderTravelers();renderExpenses();if(state.expenses.length)calculate();else E("result").textContent="Your settlement will appear here."}
 
@@ -698,6 +738,7 @@ function setStage(stage){
  if(stage==='review'){E('advanced').open=false;updateSplitNote();}
 }
 function openManual(message,scroll){setStage('review');E('manualNotice').textContent=/Finish or cancel/.test(message||'')?message:'';if(scroll){E('groupCard').open=true;guideGo(E('groupCard'));}}
+E('editNamesQuick').onclick=function(){E('groupCard').open=true;guideGo(E('groupCard'));};
 E('manualToggle').onclick=function(){openManual('',true)};E('resumeResult').onclick=function(){setStage('result');guideGo(E('finalSplit'))};
 E('backStart').onclick=function(){if(editing>=0||E('amount').value||E('description').value||E('tip').value||E('payer').value){if(!confirm('Discard the unsaved expense? Saved expenses are kept.'))return;clearForm();}setStage('start');guideGo(E('smartSplit'));};
 E('backResults').onclick=function(){if(editing>=0||E('amount').value||E('description').value||E('tip').value||E('payer').value){if(!confirm('Discard the unsaved expense?'))return;clearForm();}setStage('result');guideGo(E('finalSplit'));};

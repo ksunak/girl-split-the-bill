@@ -333,9 +333,9 @@ button.primary:active,#share:active{transform:translateY(1px);}
 <section class="card smart" id="smartSplit">
 <label for="smartText" class="promptLabel">Help me enter my expenses</label><textarea id="smartText" maxlength="1000" placeholder="Sarah paid $120 for dinner for 4 people..."></textarea>
 <button id="smartParse" class="primary wide" type="button">Continue <span aria-hidden="true">→</span></button>
-<details class="helpPanel examples" id="describeHelp"><summary>I’m lost</summary><div class="helpBody"><p><strong>What should I type?</strong> Tell us who paid, how much, what it was for and how many people shared it. Tap an example to try it:</p><div class="smartExamples"><button type="button">Sarah paid $120 for dinner for 4 people</button><button type="button">I paid 277.63 for 4 Sarah, Jen and Lucy</button><button type="button">Split $120 between 5 friends</button><button type="button">Split $2,400 rent between 3 roommates</button></div><p><strong>What if there are several expenses?</strong> Separate them with a semicolon, or add one at a time.</p><p><strong>What if something isn’t recognized?</strong> Try a shorter description, or choose Enter expenses myself. You’ll be able to edit the information before calculating.</p><p><strong>Is my description private?</strong> Your description stays on this device.</p></div></details>
+<details class="helpPanel examples" id="describeHelp"><summary>I’m lost</summary><div class="helpBody"><p><strong>What should I type?</strong> Tell us who paid, how much, what it was for and how many people shared it. Tap an example to try it:</p><div class="smartExamples"><button type="button">Sarah paid $120 for dinner for 4 people</button><button type="button">I paid 277.63 for 4 Sarah, Jen and Lucy</button><button type="button">I paid for Jess and Kiara 200 for dinner</button><button type="button">Split $120 between 5 friends</button><button type="button">Split $2,400 rent between 3 roommates</button></div><p><strong>What if there are several expenses?</strong> Separate them with a semicolon, or add one at a time.</p><p><strong>What if something isn’t recognized?</strong> Try a shorter description, or choose Enter expenses myself. You’ll be able to edit the information before calculating.</p><p><strong>Is my description private?</strong> Your description stays on this device.</p></div></details>
 <div id="smartStatus" class="smartStatus hint" role="status" aria-live="polite"></div>
-<div id="smartFilledNotice" class="hidden" style="margin-top:12px;padding:14px;border:2px solid #397b55;border-radius:12px;background:#eaf5ef;color:#245e43"><strong>✓ Calculator filled — not saved yet</strong><p id="smartFilledText" role="status" aria-live="polite"></p><a href="#expenseHeading" id="smartReviewLink" style="display:block;padding:12px;background:#286e65;color:white;text-align:center;border-radius:8px;font-weight:bold">Review your expense ↓</a></div><div id="smartPreview" class="smartPreview guided-review hidden"><div id="smartDetails" class="smartFacts"></div><p class="hint" id="smartAssumption"></p><button id="smartApply" class="primary wide" type="button" style="margin-top:10px">Fill calculator &amp; review</button></div>
+<div id="smartFilledNotice" class="hidden" style="margin-top:12px;padding:14px;border:2px solid #397b55;border-radius:12px;background:#eaf5ef;color:#245e43"><strong>✓ Calculator filled — not saved yet</strong><p id="smartFilledText" role="status" aria-live="polite"></p><a href="#expenseHeading" id="smartReviewLink" style="display:block;padding:12px;background:#286e65;color:white;text-align:center;border-radius:8px;font-weight:bold">Review your expense ↓</a></div><div id="smartPreview" class="smartPreview guided-review hidden"><div id="smartDetails" class="smartFacts"></div><p class="hint" id="smartAssumption"></p><div id="smartChoice" class="hidden"></div><button id="smartApply" class="primary wide" type="button" style="margin-top:10px">Fill calculator &amp; review</button></div>
 <p class="privacyLine">No account needed</p>
 </section>
 <section class="manualChoice"><div class="choiceOr" aria-hidden="true"><span>OR</span></div><button type="button" id="manualToggle" class="manualStart" aria-expanded="false" aria-controls="manualCalculator">Enter expenses myself <span aria-hidden="true">→</span></button><button id="resumeResult" type="button" class="quiet hidden">View saved split</button></section>
@@ -617,7 +617,7 @@ var smartCountWords={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,te
 function smartName(n){
  n=n.trim();if(/^(i|me|myself)$/i.test(n))return 'Me';
  if(/^person \d+$/i.test(n))return 'Person '+n.match(/\d+/)[0];
- if(!/^[\p{L}][\p{L}'’-]{0,39}(?: [\p{L}][\p{L}'’-]{0,39})?$/u.test(n)||/\b(we|us|he|she|they|someone|everyone|people|friends|roommates|dinner|lunch|breakfast|rent|food|bill|tip|tax|drinks|alcohol|hotel|parking|groceries|tickets|paid|pay|split|total|each|only|except|including|excluding|with|for|all|another|person|one|two|three|four|five|six|seven|eight|nine|ten)\b/i.test(n)||/^(was|is|cost|costs|covered|spent|between|among|and|of)$/i.test(n))return '';
+ if(!/^[\p{L}][\p{L}'’-]{0,39}(?: [\p{L}][\p{L}'’-]{0,39})?$/u.test(n)||/\b(we|us|he|she|they|someone|everyone|friend|my|our|your|the|then|and|pizza|coffee|coffees|snacks|soda|bread|butter|movies?|popcorn|chips|salsa|sandwich(?:es)?|salads?|desserts?|burgers?|fries|pasta|tacos?|meals?|gas|flights?|cleaning|utilities|electricity|internet|brunch|airbnb|uber|lyft|taxi|tolls?|accommodation|people|friends|roommates|dinner|lunch|breakfast|rent|food|bill|tip|tax|drinks|alcohol|hotel|parking|groceries|tickets|paid|pay|split|total|each|only|except|including|excluding|with|for|all|another|person|one|two|three|four|five|six|seven|eight|nine|ten)\b/i.test(n)||/^(was|is|cost|costs|covered|spent|between|among|and|of)$/i.test(n))return '';
  return n.split(' ').map(w=>w===w.toLowerCase()||w===w.toUpperCase()?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():w).join(' ');
 }
 function smartNames(raw){
@@ -626,25 +626,67 @@ function smartNames(raw){
  return names.every(Boolean)&&new Set(names.map(n=>n.toLowerCase())).size===names.length?names:null;
 }
 function normalizeSmart(raw){
- return raw.trim().replace(/[’]/g,"'").replace(/\b(?:ppl|pplz|persons|person(s)? total)\b/gi,'people')
+ return raw.trim().replace(/[’]/g,"'").replace(/\b(?:ppl|pplz|peeps|persons|person(s)? total)\b/gi,'people')
  .replace(/\b(?:dinnr|diner)(?=\s|$)/gi,'dinner').replace(/\b(?:bfast|brkfst)\b/gi,'breakfast')
  .replace(/\b(?:bux|bucks|usd)\b/gi,'dollars').replace(/\b(?:i've|i have)\s+paid\b/gi,'I paid')
  .replace(/\b(?:i am|i'm)\s+the one who paid\b/gi,'I paid')
  .replace(/\b(?:covered|spent|fronted|put down|put in|forked out|picked up)\s+(?=\$?\s*\d)/gi,'paid ')
  .replace(/\bpaid\s+(?:a total of|exactly|another)\s+/gi,'paid ')
+ .replace(/\b(?:we were|there were|we are|there are)\s+(\d+)\b(?!\s+(?:people|friends|roommates|travelers|guests|of us)\b)/gi,'$1 people')
+ .replace(/\b(\d+)\s+(?:people|friends|roommates|guests)\s+including\s+me\b/gi,'$1 people')
+ .replace(/\bfor\s+(\d+)\s+including\s+me\b/gi,'for $1 people')
+ .replace(/\b(\d+)\s+of us\s+including me\b/gi,'$1 people')
+ .replace(/(?:,\s*|\s+and\s+|\s+)no tip\s*[.!]?$/gi,'')
+ .replace(/\bfor my friends\s+(?=[\p{L}][\p{L}'’-]*\s+(?:and|&)\s+)/giu,'for ')
+ .replace(/\bfor\s+(\d+)\s*\(([^()]+)\)\s*$/gi,'for $1: $2')
  .replace(/\b(?:split|divide|share)\s+equally\b/gi,'split').replace(/\bdivide\b/gi,'split')
 ;
 }
+// A named expense can be phrased with the names before or after the amount.
+function parseNamedPayment(t){
+ var name="([\\p{L}][\\p{L}'’-]{0,39}(?: [\\p{L}][\\p{L}'’-]{0,39})?)";
+ var amt="\\$?\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)(?!\\d|,\\d|\\.\\d)(?:\\s+dollars?)?";
+ var cat="(birthday dinner|dinner|lunch|breakfast|brunch|rent|airbnb|hotel|uber|lyft|taxi|groceries|electricity|internet|utilities|water bill|gas|food|parking|tickets|coffee|pizza|snacks|tolls|flights|accommodation|cleaning)";
+ var patterns=[
+  [new RegExp("^"+name+"\\s+paid\\s+"+amt+"\\s+for\\s+(.+?)\\s*,\\s*"+cat+"[.!]?$","iu"),3,2,4],
+  [new RegExp("^"+name+"\\s+paid\\s+"+amt+"\\s+for\\s+"+cat+"\\s*[,.;]\\s*(?:split with\\s+)?(.+?)[.!]?$","iu"),4,2,3],
+  [new RegExp("^"+name+"\\s+paid\\s+"+amt+"\\s+for\\s+(.+?)\\s+at\\s+"+cat+"[.!]?$","iu"),3,2,4],
+  [new RegExp("^"+name+"\\s+paid\\s+for\\s+(.+?)\\s+at\\s+"+cat+"\\s+"+amt+"[.!]?$","iu"),2,4,3],
+  [new RegExp("^"+name+"\\s+paid\\s+"+amt+"\\s+between\\s+(.+?)[.!]?$","iu"),3,2,4],
+  [new RegExp("^"+name+"\\s+paid\\s+for\\s+(.+?)\\s+"+amt+"(?:\\s+for\\s+"+cat+")?[.!]?$","iu"),2,3,4],
+  [new RegExp("^"+name+"\\s+paid\\s+"+amt+"\\s+for\\s+"+cat+"\\s+(?:for|with)\\s+(.+?)[.!]?$","iu"),4,2,3],
+  [new RegExp("^"+name+"\\s+paid\\s+"+amt+"\\s+for\\s+(.+?)(?:\\s+for\\s+"+cat+")?[.!]?$","iu"),3,2,4]
+ ];
+ for(var pattern of patterns){
+  var m=t.match(pattern[0]);if(!m)continue;
+  var payer=smartName(m[1]),rawNames=m[pattern[1]],names=smartNames(rawNames),amount=Number(m[pattern[2]].replace(/,/g,'')),category=m[pattern[3]];
+  // No guessed names or ambiguous non-name nouns. Explicit headcounts go to normal parser.
+  if(!payer||!names||!names.length||names.length>49||!(amount>0&&amount<=1000000)||/(?:^|[\s,])(?:the|a|an|my|our|your|their|his|her|group|team|family|kids|children|couple|everyone|yesterday|today|tomorrow|tonight|last|night|meal|check|table|restaurant|all|some|both|tax|tip|wine|beer|drink|gift|birthday|others|dollars|bucks|actually|instead)(?=$|[\s,.!?])/iu.test(rawNames))continue;
+  // Require a recognizable activity or a clear list to avoid mistaking an expense description for a single name.
+  if(!category&&names.length===1)continue;
+  if(new RegExp("^"+cat+"$","i").test(rawNames))continue;
+  var includesPayer=names.some(n=>n.toLowerCase()===payer.toLowerCase());
+  if(/\bsplit with\b/i.test(t)&&!includesPayer){names.unshift(payer);includesPayer=true;}
+  var group=includesPayer?names:[payer].concat(names);
+  if(group.length<2)continue;
+  var description=category?category[0].toUpperCase()+category.slice(1).toLowerCase():'Shared expense';
+  return {amount:amount,count:group.length,payer:payer,description:description,activity:activityName(description,includesPayer?names.length:0),names:group,participants:includesPayer?group.slice():null,needsPayerChoice:!includesPayer,namedSharers:names};
+ }
+ return null;
+}
 function parseSmart(raw){
  if(typeof raw!=='string'||raw.length>1500||/[\t\r\n;]/.test(raw))return null;
- var t=normalizeSmart(raw);if(/(?:^|\s)[-−]\s*\$?\s*\d/.test(t)||/\bpaid\b/gi.test(t)&&Array.from(t.matchAll(/\bpaid\b/gi)).length>1)return null;
+ var t=normalizeSmart(raw);
+ if(/[€£¥₹]|\b(?:EUR|CAD|GBP|AUD|NZD|JPY|INR|MXN|CHF|CNY)\b|[<>]|\b(?:unevenly|half|double|twice|thirds?|quarters?|exempt|excepted|prepaid|pays|zero|reimbursement|on behalf|per couple|child|crypto|pesos?|euros?|pounds?|rupees?|reimburs(?:e|ed|es|ing)|will pay|going to pay|maybe|might|hypothetical|pretend|ignore|children|kids)\b/i.test(t))return null;
+ if(/(?:^|\s)[-−]\s*\$?\s*\d/.test(t)||/\bpaid\b/gi.test(t)&&Array.from(t.matchAll(/\bpaid\b/gi)).length>1)return null;
+ var namedPayment=!/\b(?:only|except|excluding|unequal|custom|tax|tip|each|per person|percent|including|plus|minus|not|didn't|but|owe[sd]?|refund|discount|deposit|remaining|instead|different|less|more|treat(?:ing|ed)?|free|without|approximately|around|roughly|about)\b|%/i.test(t)?parseNamedPayment(t):null;if(namedPayment)return namedPayment;
  // Convert numbers written as words when they describe the group, not money.
  t=t.replace(new RegExp('\\b('+Object.keys(smartCountWords).join('|')+')\\b(?=\\s+(?:people|friends|roommates|travelers|persons|attendees|guests|of us|ways)\\b)','gi'),w=>String(smartCountWords[w.toLowerCase()]));
  t=t.replace(new RegExp('\\b(for|between|among|across)\\s+('+Object.keys(smartCountWords).join('|')+')\\b','gi'),(_,a,b)=>a+' '+smartCountWords[b.toLowerCase()]);
  // Handle explicit, trailing participant lists. Never invent or discard a name.
  var namedGroup=null,declared=0;
  var nm=t.match(/\b(?:for|between|among|with)\s+(\d+)\s*(?:(?:people|friends|roommates|guests)\b\s*)?[:,-]?\s*(.+)$/i);
- if(nm&&/[,]|\s(?:and|&)\s/i.test(nm[2])&&!/\d/.test(nm[2])){
+ if(nm&&/[,]|\s(?:and|&)\s/i.test(nm[2])&&!/\d/.test(nm[2])&&!/\bpaid\b/i.test(nm[2])){
   namedGroup=smartNames(nm[2]);if(!namedGroup)return null;
   declared=Number(nm[1]);t=t.slice(0,nm.index)+' for '+declared+' people';
  }
@@ -664,12 +706,13 @@ function parseSmart(raw){
  // Recognize a single supplied companion only when a headcount was explicit.
  if(!namedGroup){
   nm=t.match(/\b(?:for|between|among)\s+(2)\s+(?:people|friends|roommates|guests)\s*[:,]\s*([^\d]+)$/i);
-  if(nm){namedGroup=smartNames(nm[2]);if(!namedGroup||namedGroup.length!==1)return null;declared=2;t=t.slice(0,nm.index)+' for 2 people';}
+  if(nm&&!/\bpaid\b/i.test(nm[2])){namedGroup=smartNames(nm[2]);if(!namedGroup||namedGroup.length!==1)return null;declared=2;t=t.slice(0,nm.index)+' for 2 people';}
  }
  // Names after an ordinary "for" without a headcount are ambiguous unless Me is present.
  if(!namedGroup&&/\bfor\s+(?:[\p{L}'’-]+\s*,|[\p{L}'’-]+\s+(?:and|&)\s+[\p{L}'’-]+)\s*[^\d]*$/iu.test(t))return null;
  // An unrecognized explicit list must not silently become anonymous participants.
  if(!namedGroup&&/\bfor\s+\d+\s*(?:people|friends|roommates|guests)?\s*[:]\s*\p{L}/iu.test(t))return null;
+ if(!namedGroup&&/\b(?:for|with|between)\s+[\p{L}'’-]+(?:\s+[\p{L}'’-]+)?\s+(?:and|&)\s+[\p{L}'’-]+/iu.test(t))return null;
  // Bare group sizes are allowed after a split/group word, or before "ways".
  t=t.replace(/\b(\d+)\s*[- ]?ways?\b/gi,'$1 people')
  .replace(/\b(?:between|among|across|for)\s+(\d+)\b(?![.,]\d)(?!\s+(?:dollars?|people|friends|roommates|travelers|persons|attendees|guests|of us)\b)/gi,'for $1 people')
@@ -685,8 +728,8 @@ function parseSmart(raw){
  var check=standaloneTip?t.replace(/\btip\b/gi,''):t;
  check=check.replace(/\b(?:split|share)\s+(?:equally|evenly)\b/gi,'split');
  var complex=/\b(only|except|excluding|unequal|custom|cover|covered|drinks?|alcohol|wine|beer|tax|tip|each|per person|percent|including|plus|minus|not|didn't|did not|but|owe[sd]?|reimburse|refund|discount|deposit|remaining|instead|different|less|more|treat(?:ing|ed)?|free|without|approximately|around|roughly|about)\b|%/i.test(check)||/\bbirthday\b/i.test(check.replace(/\bbirthday dinner\b/gi,''));
- var number='(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)(?![\\d,]|\\.\\d)';
- var paid=Array.from(t.matchAll(new RegExp('\\b([\\p{L}][\\p{L}’\'-]{0,39})\\s+paid\\s+(?:for\\s+)?\\$?\\s*'+number,'giu')));
+ var number='(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)(?!\\d|,\\d|\\.\\d)';
+ var paid=Array.from(t.matchAll(new RegExp('(?:^|[^\\p{L}’\'-])([\\p{L}][\\p{L}’\'-]{0,39})\\s+paid\\s+(?:for\\s+)?\\$?\\s*'+number,'giu')));
  var amounts=new Map();
  var patterns=[new RegExp('\\$\\s*'+number,'g'),new RegExp('\\b(?:paid(?:\\s+for)?|split|share|cost|costs|came to|amount(?:\\s+(?:is|was|of))?|total(?:\\s+(?:is|was|of))?|(?:bill|check|dinner|rent|lunch|hotel|tip)\\s+(?:is|was|of|cost))\\s+\\$?\\s*'+number,'gi'),new RegExp('\\b'+number+'\\s+dollars?\\b','gi')];
  for(var re of patterns)for(var m of t.matchAll(re)){if(/\b(?:split|share)\s+\d+$/i.test(m[0])&&/^\s+(?:people|friends|roommates|travelers|persons|attendees|guests)\b/i.test(t.slice(m.index+m[0].length)))continue;var pos=m.index+m[0].lastIndexOf(m[1]);amounts.set(pos,Number(m[1].replace(/,/g,'')))}
@@ -695,9 +738,10 @@ function parseSmart(raw){
  var numeric=Array.from(remainder.matchAll(/\d+(?:,\d{3})*(?:\.\d+)?/g));
  if(complex||values.length!==1||numeric.length!==1||paid.length>1||new Set(counts).size>1||counts.some(n=>n<2||n>50)||!(values[0]>0&&values[0]<=1000000))return null;
  var named=t.match(/\bpaid by\s+([\p{L}][\p{L}’'-]*)/iu);
- var payerAtEnd=t.match(/\b([\p{L}][\p{L}’'-]*)\s+paid[.!]?$/iu);
- var payerBeforeCategory=t.match(/\b([\p{L}][\p{L}’'-]*)\s+paid\s+(?:for\s+)?(?:the\s+)?(?:dinner|lunch|breakfast|brunch|rent|hotel|airbnb|bill|check|groceries|gas|parking|tickets|food)\b/iu);
- var rawPayer=paid.length?paid[0][1]:named?named[1]:payerAtEnd?payerAtEnd[1]:payerBeforeCategory?payerBeforeCategory[1]:'';
+ var payerAtEnd=t.match(/(?:^|[^\p{L}'’-])([\p{L}][\p{L}’'-]*)\s+paid(?:[.!]?$|[.!]\s+\d+\s+people[.!]?$)/iu);
+ var payerBeforeCategory=t.match(/(?:^|[^\p{L}'’-])([\p{L}][\p{L}’'-]*)\s+paid\s+(?:for\s+)?(?:the\s+)?(?:dinner|lunch|breakfast|brunch|rent|hotel|airbnb|bill|check|groceries|gas|parking|tickets|food)\b/iu);
+ var fullPayer=t.match(/^([\p{L}][\p{L}'’-]*(?: [\p{L}][\p{L}'’-]*)?)\s+paid\b/iu);
+ var rawPayer=fullPayer&&smartName(fullPayer[1])?fullPayer[1]:paid.length?paid[0][1]:named?named[1]:payerAtEnd?payerAtEnd[1]:payerBeforeCategory?payerBeforeCategory[1]:'';
  var payer=smartName(rawPayer);
  for(var pair of numbered)if(rawPayer.toLowerCase()===pair[0].toLowerCase())payer=pair[1];
  var count=counts[0]||0;
@@ -724,11 +768,11 @@ function parseBatch(text){
   var subset=clause.match(/\s+(?:shared by|split between|only for)\s+([A-Za-z’' -]+(?:,\s*[A-Za-z’' -]+)*)$/i);
   if(subset)clause=clause.slice(0,subset.index);
   clause=clause.replace(/\bpaid\s+another\s+/gi,'paid ');
-  var d=parseSmart(clause);if(!d||!d.payer)throw Error('Please specify who paid and one amount per expense. Separate expenses with a semicolon. Use manual entry for combined bill-and-tip amounts or custom shares.');
+  var d=parseSmart(clause);if(d&&d.needsPayerChoice)throw Error('Please specify whether '+d.payer+' shared this expense too, or enter this expense separately.');if(!d||!d.payer)throw Error('Please specify who paid and one amount per expense. Separate expenses with a semicolon. Use manual entry for combined bill-and-tip amounts or custom shares.');
   if(!people.length){if(!d.count)throw Error('Include the group size in your first expense.');if(d.names)people=d.names.slice();else{people.push(d.payer);for(var i=1;i<d.count;i++)people.push('Person '+(i+1));}}
   if(d.count&&d.count!==people.length)throw Error('The group size differs from your existing group. Adjust it manually first.');
   if(d.names&&!d.names.every(n=>people.some(p=>p.toLowerCase()===n.toLowerCase())))throw Error('The names differ from your saved group. Review your group first.');
-  var payer=resolve(d.payer),parts=subset?subset[1].split(/\s*,\s*|\s+and\s+/i).map(n=>resolve(n.trim())):null;
+  var payer=resolve(d.payer),parts=subset?subset[1].split(/\s*,\s*|\s+and\s+/i).map(n=>resolve(n.trim())):d.participants?d.participants.map(resolve):null;
   if(partial){if(+partial[1]<2||+partial[1]>people.length)throw Error('The number sharing must be between 2 and your group size.');parts=partial[2].split(/\s*,\s*|\s+and\s+/i).map(n=>resolve(n.trim()));} items.push({requiredCount:partial?+partial[1]:0,description:d.description,amount:d.amount,tip:0,payer:payer,participants:parts,splitMode:'equal',customShares:{},special:'',extras:{}});
  }
  if(!items.length)throw Error('Describe an expense first.');
@@ -749,11 +793,26 @@ function batchReview(input,status,review){
  };
 }
 E('moreParse').onclick=function(){batchReview(E('moreSmart'),E('moreStatus'),E('moreReview'))};E('moreSmart').oninput=function(){E('moreReview').textContent='';E('moreStatus').textContent=''};
-function smartReset(){E('smartFilledNotice').classList.add('hidden');smartDraft=null;E('smartPreview').classList.add('hidden');E('smartStatus').textContent=''}
+function smartReset(){E('smartChoice').classList.add('hidden');E('smartChoice').textContent='';E('smartFilledNotice').classList.add('hidden');smartDraft=null;E('smartPreview').classList.add('hidden');E('smartStatus').textContent=''}
 E('smartText').oninput=smartReset;
 document.querySelectorAll('.smartExamples button').forEach(b=>b.onclick=function(){E('smartText').value=b.textContent;E('smartText').dispatchEvent(new Event('input'))});
-E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started');var t=E('smartText').value.trim();if(state.expenses.length||!parseSmart(t)&&(/;|\n|\.(?=\s+[A-Za-z])|\band\s+[A-Za-z][A-Za-z’'-]*\s+paid\b/i.test(normalizeSmart(t)))){E('smartPreview').classList.remove('hidden');E('smartApply').classList.add('hidden');E('smartAssumption').textContent='';batchReview(E('smartText'),E('smartStatus'),E('smartDetails'));return;}E('smartApply').classList.remove('hidden');smartDraft=parseSmart(t);if(!smartDraft){E('smartStatus').textContent='I couldn’t confidently fill this in. Try adding the total, who paid and how many shared it. For a more complex split, choose Enter expenses myself.';return}var d=smartDraft;var facts=E('smartDetails');facts.textContent='';[['Activity',E('trip').value.trim()||d.activity||'Optional'],['Expense',d.description],['Total bill',money(d.amount)],['People',d.names?d.names.join(', '):d.count||'Not supplied'],['Paid by',d.payer||'Not supplied'],['Split method','Equal'],['Per person',d.count?money(d.amount/d.count):'Not available']].forEach(function(pair){var cell=document.createElement('div');cell.className='smartFact';var label=document.createElement('span');label.textContent=pair[0];var value=document.createElement('strong');value.textContent=pair[1];cell.append(label,value);facts.appendChild(cell)});E('smartAssumption').textContent='Equal split assumes the payer is included. Fill the calculator, review highlighted fields, then add the expense to calculate.';E('smartStatus').textContent='Details recognized. Tap Fill calculator & review below to continue.';E('smartApply').textContent='Fill calculator & review';E('smartPreview').classList.remove('hidden');E('smartApply').click()};
-E('smartApply').onclick=function(){var d=smartDraft;if(!d)return;if(editing>=0||E('amount').value||E('description').value){if(!confirm('Replace the unsaved expense form? Saved expenses will stay unchanged.'))return}if(state.people.length&&d.count&&state.people.length!==d.count){E('smartStatus').textContent='Your existing group has a different number of people. Adjust the group manually before applying.';return}if(state.people.length&&d.payer&&!state.people.some(n=>n.toLowerCase()===d.payer.toLowerCase())){E('smartStatus').textContent='The payer is not in your existing group. Add or rename that person manually first.';return}if(state.people.length&&d.names&&!d.names.every(n=>state.people.some(p=>p.toLowerCase()===n.toLowerCase()))){E('smartStatus').textContent='The names differ from your current group. Review your group before continuing.';return}if(!state.people.length){if(d.names)state.people=d.names.slice();else{if(d.payer)state.people.push(d.payer);for(var i=state.people.length;i<d.count;i++)state.people.push('Person '+(i+1));}}suggestActivity(d.activity);clearForm();renderTravelers();E('description').value=d.description;E('amount').value=d.amount;E('payer').value=state.people.find(n=>n.toLowerCase()===d.payer.toLowerCase())||'';if(typeof E('payer').onchange==='function')E('payer').onchange();smartActive=true;smartEvent('smart_split_prefilled');smartReset();openManual('Review your expense before calculating.',false);E('groupCard').open=!!d.names||!d.count||state.people.length<2;guideClear();['trip','description','amount'].forEach(id=>guideMark(E(id),!E(id).value));guideMark(E('payer'),!E('payer').value);guideMark(E('travelers'),state.people.length<2);E('reviewFilled').textContent=E('trip').value||'Expense recognized';E('reviewFilled').classList.remove('hidden');E('saveDock').classList.remove('hidden');E('smartFilledText').textContent=E('reviewFilled').textContent+'. Review the highlighted fields and tap Add expense & calculate.';E('smartFilledNotice').classList.remove('hidden');E('smartReviewLink').onclick=function(ev){ev.preventDefault();openManual('Review your expense, then add it to calculate.',false);guideGo(E('expenseHeading'));};document.activeElement.blur();guideGo(E('groupCard').open?E('groupCard'):E('expenseHeading'));};
+function askWhoShared(d){
+ var box=E('smartChoice');box.textContent='';box.classList.remove('hidden');
+ var heading=document.createElement('p');heading.style.fontWeight='750';heading.textContent=d.payer==='Me'?'Did you share this expense too?':'Did '+d.payer+' share this expense too?';box.appendChild(heading);
+ [[true,d.names],[false,d.namedSharers]].forEach(function(option){
+  var button=document.createElement('button');button.type='button';button.className=(option[0]?'primary':'')+' wide';button.style.marginTop='8px';
+  button.textContent=option[0]?'Yes — '+option[1].join(', '):'No — '+option[1].join(', ')+' only';
+  button.onclick=function(){
+   if(smartDraft!==d)return;
+   d.participants=option[1].slice();d.needsPayerChoice=false;d.activity=activityName(d.description,d.participants.length);
+   E('smartApply').click();
+  };
+  box.appendChild(button);
+ });
+ E('smartApply').classList.add('hidden');E('smartAssumption').textContent='Choose who should split the bill equally.';E('smartStatus').textContent='';guideGo(box);
+}
+E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started');var t=E('smartText').value.trim();if(state.expenses.length&&!(parseSmart(t)||{}).needsPayerChoice||!parseSmart(t)&&(/;|\n|\.(?=\s+[A-Za-z])|\band\s+[A-Za-z][A-Za-z’'-]*\s+paid\b/i.test(normalizeSmart(t)))){E('smartPreview').classList.remove('hidden');E('smartApply').classList.add('hidden');E('smartAssumption').textContent='';batchReview(E('smartText'),E('smartStatus'),E('smartDetails'));return;}E('smartApply').classList.remove('hidden');smartDraft=parseSmart(t);if(!smartDraft){E('smartStatus').textContent=/^paid\b/i.test(t)?'Who paid? Add “I paid” or the payer’s name to your description.':'I couldn’t confidently fill this in. Try adding the total, who paid and how many shared it. For a more complex split, choose Enter expenses myself.';return}var d=smartDraft;var facts=E('smartDetails');facts.textContent='';[['Activity',E('trip').value.trim()||d.activity||'Optional'],['Expense',d.description],['Total bill',money(d.amount)],['People',d.names?d.names.join(', '):d.count||'Not supplied'],['Paid by',d.payer||'Not supplied'],['Split method','Equal'],['Per person',d.needsPayerChoice?'Confirm below':d.count?money(d.amount/d.count):'Not available']].forEach(function(pair){var cell=document.createElement('div');cell.className='smartFact';var label=document.createElement('span');label.textContent=pair[0];var value=document.createElement('strong');value.textContent=pair[1];cell.append(label,value);facts.appendChild(cell)});E('smartAssumption').textContent='Equal split assumes the payer is included. Fill the calculator, review highlighted fields, then add the expense to calculate.';E('smartStatus').textContent='Details recognized. Tap Fill calculator & review below to continue.';E('smartApply').textContent='Fill calculator & review';E('smartPreview').classList.remove('hidden');if(d.needsPayerChoice){askWhoShared(d);return}E('smartApply').click()};
+E('smartApply').onclick=function(){var d=smartDraft;if(!d||d.needsPayerChoice)return;if(editing>=0||E('amount').value||E('description').value){if(!confirm('Replace the unsaved expense form? Saved expenses will stay unchanged.'))return}if(state.people.length&&d.count&&!d.participants&&state.people.length!==d.count){E('smartStatus').textContent='Your existing group has a different number of people. Adjust the group manually before applying.';return}if(state.people.length&&d.payer&&!state.people.some(n=>n.toLowerCase()===d.payer.toLowerCase())){E('smartStatus').textContent='The payer is not in your existing group. Add or rename that person manually first.';return}if(state.people.length&&d.names&&!d.names.every(n=>state.people.some(p=>p.toLowerCase()===n.toLowerCase()))){E('smartStatus').textContent='The names differ from your current group. Review your group before continuing.';return}if(!state.people.length){if(d.names)state.people=d.names.slice();else{if(d.payer)state.people.push(d.payer);for(var i=state.people.length;i<d.count;i++)state.people.push('Person '+(i+1));}}suggestActivity(d.activity);clearForm();renderTravelers();E('description').value=d.description;E('amount').value=d.amount;E('payer').value=state.people.find(n=>n.toLowerCase()===d.payer.toLowerCase())||'';if(typeof E('payer').onchange==='function')E('payer').onchange();if(d.participants){renderParticipants(d.participants.map(n=>state.people.find(p=>p.toLowerCase()===n.toLowerCase())||n));E('advanced').open=d.participants.length!==state.people.length;}smartActive=true;smartEvent('smart_split_prefilled');smartReset();openManual('Review your expense before calculating.',false);E('groupCard').open=!!d.names||!d.count||state.people.length<2;guideClear();['trip','description','amount'].forEach(id=>guideMark(E(id),!E(id).value));guideMark(E('payer'),!E('payer').value);guideMark(E('travelers'),state.people.length<2);E('reviewFilled').textContent=E('trip').value||'Expense recognized';E('reviewFilled').classList.remove('hidden');E('saveDock').classList.remove('hidden');E('smartFilledText').textContent=E('reviewFilled').textContent+'. '+(d.participants?'Shared by '+d.participants.join(', ')+'. ':'')+'Review the highlighted fields and tap Add expense & calculate.';E('smartFilledNotice').classList.remove('hidden');E('smartReviewLink').onclick=function(ev){ev.preventDefault();openManual('Review your expense, then add it to calculate.',false);guideGo(E('expenseHeading'));};document.activeElement.blur();guideGo(E('groupCard').open?E('groupCard'):E('expenseHeading'));};
 
 [E("totalsOnly"),E("withDetails")].forEach(function(el){el.onchange=function(){E("shareOptionLabel").textContent=E("withDetails").checked?"Share options · With details":"Share options · Totals only";if(state.expenses.length)renderResult()}});
 load();renderTravelers();renderExpenses();if(state.expenses.length){calculate();setStage("result")}else if(state.people.length||state.trip){openManual("Your saved group is ready to continue.",false);E("groupCard").open=true}else setStage("start")

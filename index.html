@@ -495,6 +495,15 @@ button.primary:hover,#share:hover{background:#6a4056}
 .siteFooter a{min-height:44px;display:inline-flex;align-items:center;font-size:12px;font-weight:650;color:var(--accent-dark)}
 @media(max-width:520px){.seoInfo{margin-top:36px;padding-top:20px}.seoInfo h2{font-size:23px}.resourceLink{padding:12px 0}.siteFooter{margin-top:12px}}
 
+/* Use the same payment-row result treatment for all quick splits. */
+.quickResult{text-align:left;padding:15px}
+.quickResultLabel{margin:0 0 5px;color:var(--accent-dark);font-size:15px;font-weight:750;line-height:1.4}
+.quickMeta{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
+.quickResult .paymentRow{margin-top:7px}
+.quickResult .paymentAmount{font-size:20px}
+.quickNote{margin-top:10px;line-height:1.45}
+.quickCopy{min-height:48px;border-radius:9px}
+.quickCopyStatus{text-align:center}
 </style></head>
 <body data-stage="start" data-choice="menu"><main>
 <header class="hero">
@@ -519,7 +528,7 @@ button.primary:hover,#share:hover{background:#6a4056}
 <fieldset class="quickGroup"><legend class="quickLabel">How many people?</legend><div class="quickSizes" id="quickSizes"><button type="button" data-count="2" aria-label="2 people" aria-pressed="true">2</button><button type="button" data-count="3" aria-label="3 people" aria-pressed="false">3</button><button type="button" data-count="4" aria-label="4 people" aria-pressed="false">4</button><button type="button" data-count="6" aria-label="6 people" aria-pressed="false">6</button><button type="button" data-count="other" aria-pressed="false" aria-controls="quickOtherWrap">Other</button></div></fieldset>
 <div id="quickOtherWrap" class="hidden"><label for="quickOther" class="quickLabel">Number of people</label><input id="quickOther" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="e.g. 5"></div>
 <p id="quickError" class="quickError" role="status"></p>
-<div id="quickResult" class="quickResult hidden" aria-live="polite" aria-atomic="true"><span id="quickResultLabel" class="quickResultLabel">Each person pays</span><strong id="quickEach" class="quickEach"></strong><div id="quickUneven" class="hidden"><div class="quickAmountRow"><span id="quickP1Label"></span><strong id="quickP1"></strong></div><div class="quickAmountRow"><span id="quickP2Label"></span><strong id="quickP2"></strong></div><p class="quickNote">Shares differ by one cent to match the total exactly.</p></div><button type="button" id="quickCopy" class="quickCopy">Copy split</button><p id="quickCopyStatus" class="quickCopyStatus" role="status"></p></div>
+<div id="quickResult" class="quickResult hidden"><div id="quickSummary" aria-live="polite" aria-atomic="true"><h3 class="quickResultLabel">Final split — equal shares</h3><p id="quickMeta" class="quickMeta"></p><div class="paymentRow"><span id="quickP1Label" class="paymentWho"></span><strong id="quickP1" class="paymentAmount"></strong></div><div id="quickUneven" class="paymentRow hidden"><span id="quickP2Label" class="paymentWho"></span><strong id="quickP2" class="paymentAmount"></strong></div><p id="quickNote" class="quickNote hidden">Shares differ by one cent so the total adds up exactly.</p></div><button type="button" id="quickCopy" class="quickCopy">Copy summary</button><p id="quickCopyStatus" class="quickCopyStatus" role="status"></p></div>
 </div></section>
 <button id="guidedBack" type="button" class="quiet" aria-label="Return to all split options">← Other split options</button>
 <div class="progress" aria-label="Progress"><span id="stepStart" aria-current="step">1. Describe</span><span id="stepReview">2. Review</span><span id="stepResult">3. Results</span></div>
@@ -1159,6 +1168,13 @@ for(const [id,button] of [['smartText','smartParse'],['smartText','smartApply'],
   return {total:cents,count:count,base:base,extra:extra};
  }
  function cash(cents){return '$'+(cents/100).toFixed(2)}
+ function quickRows(data){
+  function row(n,cents){return {label:n===1?'1 person pays':n+' people each pay',cents:cents};}
+  return data.extra===0?[row(data.count,data.base)]:[row(data.extra,data.base+1),row(data.count-data.extra,data.base)];
+ }
+ function quickSummary(data){
+  return 'Hi! Here is your quick split 💕\n\nFinal Split — Equal Shares\nTotal bill: '+cash(data.total)+'\nPeople: '+data.count+'\n\n'+quickRows(data).map(r=>r.label+' '+cash(r.cents)).join('\n')+'\n\n✨ Split yours at GirlSplitTheBill.com';
+ }
  function el(id){return document.getElementById(id)}
  var toggle=el('quickToggle'),panel=el('quickPanel'),amount=el('quickAmount'),result=el('quickResult'),opened=false,current=null,counted=false,selected='2',other=el('quickOther');
  function event(name,params){if(typeof gtag==='function')gtag('event',name,params||{});}
@@ -1168,14 +1184,13 @@ for(const [id,button] of [['smartText','smartParse'],['smartText','smartApply'],
   current=validCount?quickSplitCents(raw,count):null;
   el('quickError').textContent=!validCount&&otherRaw?'Enter a whole number from 2 to 1,000.':raw&&validCount&&!current?'Enter a positive amount with up to two decimal places (up to $1,000,000).':'';
   result.classList.toggle('hidden',!current);el('quickCopyStatus').textContent='';if(!current)return;
-  var same=current.extra===0;
-  el('quickResultLabel').textContent=same?'Each person pays':'Equal split, rounded to cents';
-  el('quickEach').textContent=same?cash(current.base):'';
-  el('quickEach').classList.toggle('hidden',!same);el('quickUneven').classList.toggle('hidden',same);
-  function people(n){return n+' '+(n===1?'person':'people');}
-  el('quickP1Label').textContent=people(current.extra);
-  el('quickP2Label').textContent=people(current.count-current.extra);
-  el('quickP1').textContent=cash(current.base+1);el('quickP2').textContent=cash(current.base);
+  var rows=quickRows(current);
+  el('quickMeta').textContent=cash(current.total)+' total · '+current.count+' people';
+  el('quickP1Label').textContent=rows[0].label;el('quickP1').textContent=cash(rows[0].cents);
+  el('quickUneven').classList.toggle('hidden',rows.length===1);
+  el('quickNote').classList.toggle('hidden',rows.length===1);
+  el('quickP2Label').textContent=rows[1]?rows[1].label:'';
+  el('quickP2').textContent=rows[1]?cash(rows[1].cents):'';
   if(!counted){counted=true;event('quick_split_calculated');event('calculate_split',{method:current.count===2?'quick_two':'quick_equal'});}
  }
  toggle.onclick=function(){
@@ -1192,7 +1207,7 @@ for(const [id,button] of [['smartText','smartParse'],['smartText','smartApply'],
  };});
  el('quickCopy').onclick=async function(){
   if(!current)return;
-  var t='Bill: '+cash(current.total)+'\nSplit between '+current.count+' people\n'+(current.extra===0?'Each person pays '+cash(current.base):current.extra+' '+(current.extra===1?'person pays ':'people each pay ')+cash(current.base+1)+'\n'+(current.count-current.extra)+' '+(current.count-current.extra===1?'person pays ':'people each pay ')+cash(current.base))+'\n\nSplit yours at GirlSplitTheBill.com';
+  var t=quickSummary(current);
   try{
    if(navigator.clipboard)await navigator.clipboard.writeText(t);
    else{var temp=document.createElement('textarea');temp.value=t;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();var ok=document.execCommand('copy');temp.remove();if(!ok)throw Error('Copy unavailable');}

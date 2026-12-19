@@ -17,15 +17,15 @@
 </script>
 <style>
 :root{
-  --bg:#f7faf9;--card:#ffffff;--ink:#243331;--muted:#687572;
-  --accent:#2f7d73;--accent-dark:#245f58;--soft:#e5f2ef;
-  --line:#dce6e3;--gold:#fff7df;--green:#217653;--shadow:0 10px 30px rgba(36,74,69,.07)
+  --bg:#faf6f1;--card:#ffffff;--ink:#392c33;--muted:#695b62;
+  --accent:#78465e;--accent-dark:#563247;--soft:#f2e6e9;
+  --line:#e5d9de;--gold:#fff7df;--green:#217653;--shadow:0 10px 30px rgba(57,44,51,.07)
 }
 *{box-sizing:border-box}
 body{
   margin:0;background:
-  radial-gradient(circle at top left,#e9f5f2 0,transparent 34%),
-  linear-gradient(180deg,#fbfdfc 0,#f5faf8 100%);
+  radial-gradient(circle at top left,#efe0e6 0,transparent 34%),
+  linear-gradient(180deg,#faf6f1 0,#f5ecee 100%);
   color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
 }
 main{max-width:760px;margin:auto;padding:24px 16px 54px}
@@ -33,14 +33,14 @@ main{max-width:760px;margin:auto;padding:24px 16px 54px}
 .brandPill{
   display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
   border-radius:999px;padding:7px 12px;color:var(--accent-dark);font-size:12px;font-weight:750;
-  letter-spacing:.02em;box-shadow:0 4px 14px rgba(36,74,69,.04);margin-bottom:12px
+  letter-spacing:.02em;box-shadow:0 4px 14px rgba(57,44,51,.04);margin-bottom:12px
 }
 h1{margin:5px 0 10px;font-size:clamp(34px,7vw,46px);line-height:1.05;letter-spacing:-.035em}
 .hero .lead{font-size:17px;line-height:1.5;max-width:620px;margin:12px auto 8px}
 .hero p{max-width:640px;margin:8px auto;line-height:1.55}
 .sub,.hint{color:var(--muted);font-size:14px;line-height:1.5}
 .trustRow{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px}
-.trustRow span{background:var(--soft);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;color:#315f59}
+.trustRow span{background:var(--soft);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;color:#563247}
 .card{
   background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:20px;padding:19px;
   margin:15px 0;box-shadow:var(--shadow)
@@ -49,12 +49,12 @@ h2{font-size:20px;margin:0 0 14px;letter-spacing:-.01em}
 input,select,button{
   font:inherit;border-radius:12px;border:1px solid #d8cdd2;padding:12px;background:#fff;color:var(--ink)
 }
-input:focus,select:focus{outline:3px solid rgba(47,125,115,.14);border-color:#5d9f96}
+input:focus,select:focus{outline:3px solid rgba(120,70,94,.14);border-color:#b995a8}
 button{cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
 button:active{transform:translateY(1px)}
 .primary{
-  background:linear-gradient(135deg,var(--accent),#286b63);color:#fff;border:0;font-weight:750;
-  box-shadow:0 5px 13px rgba(47,125,115,.18)
+  background:linear-gradient(135deg,var(--accent),#78465e);color:#fff;border:0;font-weight:750;
+  box-shadow:0 5px 13px rgba(120,70,94,.18)
 }
 .wide{width:100%}
 .row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
@@ -68,9 +68,9 @@ button:active{transform:translateY(1px)}
 .expenseTop{display:flex;justify-content:space-between;gap:10px}
 .actions{display:flex;gap:5px;align-items:flex-start}.mini{padding:6px 9px;font-size:12px}.danger{color:#a52f53}
 .hidden{display:none!important}.editBanner{background:var(--soft);padding:9px 11px;border-radius:10px;margin-bottom:10px;font-size:14px;font-weight:650}
-.result{white-space:pre-wrap;background:#f7faf9;border:1px solid #e0e9e6;border-radius:14px;padding:15px;line-height:1.65;margin-top:12px}
+.result{white-space:pre-wrap;background:#faf6f1;border:1px solid #e5d9de;border-radius:14px;padding:15px;line-height:1.65;margin-top:12px}
 .empty{color:var(--muted);font-size:14px}.mode{display:flex;gap:18px;margin-top:7px}.mode label{display:flex;align-items:center;gap:5px}.mode input{accent-color:var(--accent)}
-.shareOptions{margin-top:12px;padding:11px 12px;background:#f7faf9;border:1px solid var(--line);border-radius:12px}
+.shareOptions{margin-top:12px;padding:11px 12px;background:#faf6f1;border:1px solid var(--line);border-radius:12px}
 .shareOptions .hint{margin-bottom:7px}.shareChoice{display:flex;gap:16px;flex-wrap:wrap}.shareChoice label{display:flex;align-items:center;gap:6px;font-size:14px}.shareChoice input{accent-color:var(--accent)}
 .clearArea{text-align:center;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
 .clearBtn{background:transparent;color:var(--muted);border:1px solid var(--line);font-size:13px;padding:9px 13px}
@@ -79,45 +79,45 @@ button:active{transform:translateY(1px)}
 .siteFooter a{color:var(--accent-dark);font-weight:700;text-decoration:none}.siteFooter a:hover{text-decoration:underline}
 @media(max-width:520px){main{padding:16px 12px 40px}.hero{padding:24px 7px 12px}.stack{display:block}.stack>*{width:100%;margin-top:8px}.expenseTop{display:block}.actions{margin-top:8px}.card{padding:16px}}
 
-.smart{border:1px solid #a8cec5;background:linear-gradient(145deg,#fff,#eef8f5)}
-.smart textarea{width:100%;resize:vertical;min-height:105px;border:1px solid #b6d4ce;border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:white}
+.smart{border:1px solid #bda6b1;background:linear-gradient(145deg,#fff,#f5ecee)}
+.smart textarea{width:100%;resize:vertical;min-height:105px;border:1px solid #bda6b1;border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:white}
 .smartExamples{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.smartExamples button{font-size:12px;padding:7px 10px;color:var(--accent-dark)}
 .smartStatus{white-space:pre-wrap;margin:12px 0;line-height:1.5}.smartPreview{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
 
 .entryHeading{text-align:center;margin:22px 0 8px;font-size:22px}.entryIntro{text-align:center;margin:0 0 12px}.entryOr{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px;font-weight:750;letter-spacing:.08em;margin:20px 0}.entryOr:before,.entryOr:after{content:"";height:1px;background:var(--line);flex:1}.manualChoice{background:#fff}.manualChoice p{margin:0 0 14px}.manualStart{width:100%;border:1px solid var(--accent);color:var(--accent-dark);font-weight:750}.manualStart:hover{background:var(--soft)}.manualNotice{padding:12px;border-radius:12px;background:var(--soft);margin:12px 0;color:var(--accent-dark)}.smartStatus:empty{display:none}.entryNumber{font-size:12px;font-weight:750;color:var(--accent-dark);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
-.smartFacts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.smartFact{padding:12px;background:#f7faf9;border-radius:10px;min-width:0}.smartFact span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.smartFact strong{font-size:18px;overflow-wrap:anywhere}.result{overflow-wrap:anywhere}.shareChoice label{flex:1;min-width:130px}.resultTitle{font-weight:750;color:var(--accent-dark)}
-#moreSmart{width:100%;box-sizing:border-box}#saveDock{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:white;box-shadow:0 -3px 18px #0002;z-index:1000}#saveDock button{width:100%}body:has(#saveDock:not(.hidden)){padding-bottom:100px} .subsetChoice{display:flex;gap:10px;align-items:center;padding:8px 0}.subsetChoice input{width:auto} </style><style>.guided-step{padding:12px 14px;border:1px solid #b6d4ce;border-radius:10px;margin:12px 0;background:#f5faf8;color:#245e55;font-weight:600;line-height:1.5}.guided-filled{background:#eaf5ef!important;border:2px solid #47866d!important}.guided-needed{border:2px solid #b47722!important;background:#fff8e9!important}.guided-target{scroll-margin-top:18px}.guided-review{border:2px solid #47866d!important;padding:12px;border-radius:10px;background:#f5faf8}.guided-next{width:100%;margin:10px 0;min-height:44px}.guided-step:focus{outline:2px solid #47866d}</style><style>
-:root{--bg:#f8f9f6;--card:#fff;--ink:#25332d;--muted:#5d6a63;--accent:#31695b;--accent-dark:#28584c;--soft:#edf3ed;--line:#dce5dc;--shadow:0 8px 30px #203d2809}
-body{background:#f7f9f6}main{max-width:670px;padding:22px 18px 45px}.hero{padding:4px 0 20px}.brand{color:var(--accent-dark);text-decoration:none;font-size:15px;font-weight:750}.brand span{color:#9a7968}.hero h1{font-size:clamp(30px,6vw,42px);margin:18px 0 7px}.hero .lead{font-size:16px;color:var(--muted);margin:0 auto}.progress{display:flex;gap:4px;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 20px;color:var(--muted);font-size:13px}.progress span{padding:4px 8px}.progress [aria-current]{color:var(--accent-dark);background:var(--soft);font-weight:750;border-radius:6px}.card{border-radius:16px;padding:22px;margin:12px 0;box-shadow:var(--shadow)}.smart{background:white;border:1px solid var(--line)}.smart h2{font-size:23px;margin-bottom:8px}.smart textarea{margin-top:10px;min-height:120px;font-size:16px}.primary{background:var(--accent);box-shadow:none;min-height:48px}.examples{margin:6px 0 16px;color:var(--accent-dark);font-size:14px}.examples summary{padding:5px 0}.manualChoice{text-align:center;margin:12px 0 24px;background:none}.manualStart{background:transparent;min-height:44px;border:1px solid var(--line);color:var(--accent-dark);font-weight:650}.manualNotice{font-size:14px;background:none;padding:0;margin:8px 0;color:var(--muted)}.quiet{background:none;border:0;padding:8px 0;color:var(--accent-dark);font-size:14px;font-weight:650}.field{font-weight:650;font-size:14px;display:block}.field input,.field select{display:block;width:100%;margin-top:7px;font-weight:400;font-size:16px}.defaultNote{background:var(--soft);padding:12px;border-radius:9px;font-size:14px;color:var(--accent-dark);font-weight:650}summary{cursor:pointer;min-height:30px;line-height:1.5;color:var(--accent-dark)}#advanced{border:1px solid var(--line);padding:12px;border-radius:10px;font-size:14px}.detailBody{padding-top:16px}.seoInfo{margin:38px 0 10px;border-top:1px solid var(--line);padding-top:24px}.seoInfo h2{font-size:18px}.seoInfo p{line-height:1.65}.siteFooter{line-height:1.8}.guided-filled{border:1px solid #9bb9a9!important;background:white!important}.guided-step{border:0;background:var(--soft);font-weight:500;font-size:14px}.guided-review{border:1px solid var(--line)!important}.result{font-size:15px;line-height:1.7}.shareOptions{background:white}#share{background:var(--accent);color:white;border:0;font-weight:650}#saveDock,#smartFilledNotice{display:none!important}body:has(#saveDock:not(.hidden)){padding-bottom:0}body[data-stage=review] #smartSplit,body[data-stage=review] .manualChoice,body[data-stage=result] #smartSplit,body[data-stage=result] .manualChoice{display:none}#manualCalculator{display:flex;flex-direction:column}body[data-stage=review] #finalSplit,body[data-stage=review] #savedCard,body[data-stage=review] #moreExpenses{display:none!important}body[data-stage=result] #expenseCard,body[data-stage=result] #manualNotice{display:none}body[data-stage=result] #finalSplit{order:-3}body[data-stage=result] #backStart{order:-4;align-self:flex-start}body[data-stage=result] #moreExpenses{order:-2}body[data-stage=result] #savedCard{order:-1}#moreSmart{font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:96px;margin:8px 0;resize:vertical}#participants .person{padding:7px 0}#travelers .traveler{padding:7px 0}.siteFooter{margin-top:18px}
+.smartFacts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.smartFact{padding:12px;background:#faf6f1;border-radius:10px;min-width:0}.smartFact span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}.smartFact strong{font-size:18px;overflow-wrap:anywhere}.result{overflow-wrap:anywhere}.shareChoice label{flex:1;min-width:130px}.resultTitle{font-weight:750;color:var(--accent-dark)}
+#moreSmart{width:100%;box-sizing:border-box}#saveDock{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:white;box-shadow:0 -3px 18px #0002;z-index:1000}#saveDock button{width:100%}body:has(#saveDock:not(.hidden)){padding-bottom:100px} .subsetChoice{display:flex;gap:10px;align-items:center;padding:8px 0}.subsetChoice input{width:auto} </style><style>.guided-step{padding:12px 14px;border:1px solid #bda6b1;border-radius:10px;margin:12px 0;background:#f5ecee;color:#563247;font-weight:600;line-height:1.5}.guided-filled{background:#f2e6e9!important;border:2px solid #82586e!important}.guided-needed{border:2px solid #b47722!important;background:#fff8e9!important}.guided-target{scroll-margin-top:18px}.guided-review{border:2px solid #82586e!important;padding:12px;border-radius:10px;background:#f5ecee}.guided-next{width:100%;margin:10px 0;min-height:44px}.guided-step:focus{outline:2px solid #82586e}</style><style>
+:root{--bg:#faf6f1;--card:#fff;--ink:#392c33;--muted:#695b62;--accent:#78465e;--accent-dark:#563247;--soft:#f2e6e9;--line:#e5d9de;--shadow:0 8px 30px #392c3309}
+body{background:#faf6f1}main{max-width:670px;padding:22px 18px 45px}.hero{padding:4px 0 20px}.brand{color:var(--accent-dark);text-decoration:none;font-size:15px;font-weight:750}.brand span{color:#9b6775}.hero h1{font-size:clamp(30px,6vw,42px);margin:18px 0 7px}.hero .lead{font-size:16px;color:var(--muted);margin:0 auto}.progress{display:flex;gap:4px;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 20px;color:var(--muted);font-size:13px}.progress span{padding:4px 8px}.progress [aria-current]{color:var(--accent-dark);background:var(--soft);font-weight:750;border-radius:6px}.card{border-radius:16px;padding:22px;margin:12px 0;box-shadow:var(--shadow)}.smart{background:white;border:1px solid var(--line)}.smart h2{font-size:23px;margin-bottom:8px}.smart textarea{margin-top:10px;min-height:120px;font-size:16px}.primary{background:var(--accent);box-shadow:none;min-height:48px}.examples{margin:6px 0 16px;color:var(--accent-dark);font-size:14px}.examples summary{padding:5px 0}.manualChoice{text-align:center;margin:12px 0 24px;background:none}.manualStart{background:transparent;min-height:44px;border:1px solid var(--line);color:var(--accent-dark);font-weight:650}.manualNotice{font-size:14px;background:none;padding:0;margin:8px 0;color:var(--muted)}.quiet{background:none;border:0;padding:8px 0;color:var(--accent-dark);font-size:14px;font-weight:650}.field{font-weight:650;font-size:14px;display:block}.field input,.field select{display:block;width:100%;margin-top:7px;font-weight:400;font-size:16px}.defaultNote{background:var(--soft);padding:12px;border-radius:9px;font-size:14px;color:var(--accent-dark);font-weight:650}summary{cursor:pointer;min-height:30px;line-height:1.5;color:var(--accent-dark)}#advanced{border:1px solid var(--line);padding:12px;border-radius:10px;font-size:14px}.detailBody{padding-top:16px}.seoInfo{margin:38px 0 10px;border-top:1px solid var(--line);padding-top:24px}.seoInfo h2{font-size:18px}.seoInfo p{line-height:1.65}.siteFooter{line-height:1.8}.guided-filled{border:1px solid #a48796!important;background:white!important}.guided-step{border:0;background:var(--soft);font-weight:500;font-size:14px}.guided-review{border:1px solid var(--line)!important}.result{font-size:15px;line-height:1.7}.shareOptions{background:white}#share{background:var(--accent);color:white;border:0;font-weight:650}#saveDock,#smartFilledNotice{display:none!important}body:has(#saveDock:not(.hidden)){padding-bottom:0}body[data-stage=review] #smartSplit,body[data-stage=review] .manualChoice,body[data-stage=result] #smartSplit,body[data-stage=result] .manualChoice{display:none}#manualCalculator{display:flex;flex-direction:column}body[data-stage=review] #finalSplit,body[data-stage=review] #savedCard,body[data-stage=review] #moreExpenses{display:none!important}body[data-stage=result] #expenseCard,body[data-stage=result] #manualNotice{display:none}body[data-stage=result] #finalSplit{order:-3}body[data-stage=result] #backStart{order:-4;align-self:flex-start}body[data-stage=result] #moreExpenses{order:-2}body[data-stage=result] #savedCard{order:-1}#moreSmart{font:inherit;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:96px;margin:8px 0;resize:vertical}#participants .person{padding:7px 0}#travelers .traveler{padding:7px 0}.siteFooter{margin-top:18px}
 @media(max-width:520px){main{padding:18px 14px 30px}.hero{padding:4px 0 16px}.card{padding:18px}.progress{font-size:12px}.progress span{padding:4px}.stack>*{margin-top:0}.stack>*+*{margin-top:12px}.row button{min-height:44px}}
 </style><style>
 /* Minimal, field-first visual treatment. */
-:root{--field:#fbf7ed;--field-border:#758b80;--field-focus:#275e51}
-body{background:#f7f8f4}
+:root{--field:#fffaf5;--field-border:#a48796;--field-focus:#78465e}
+body{background:#f5ecee}
 .hero{padding-bottom:12px}
 .hero h1{margin:12px 0 6px}
 .hero .lead{font-size:14px}
 .progress{border:0;margin:0 0 10px;padding:5px 0 8px;justify-content:center;gap:12px}
 .progress span{padding:5px 7px;font-size:12px}
-.card{padding:22px;border-color:#e2e6de;box-shadow:0 4px 18px #25332d08}
+.card{padding:22px;border-color:#e5d9de;box-shadow:0 4px 18px #392c3308}
 .promptLabel{display:block;font-weight:750;font-size:21px;line-height:1.3;color:var(--ink);margin:0 0 12px}
 input:not([type=checkbox]):not([type=radio]),select,textarea,.smart textarea,#moreSmart{
  background:var(--field);border:1.5px solid var(--field-border);border-radius:10px;color:var(--ink);min-height:48px;
- padding:13px 14px;font-size:16px;box-shadow:inset 0 1px 2px #24333105;
+ padding:13px 14px;font-size:16px;box-shadow:inset 0 1px 2px #392c3305;
 }
 .smart textarea{min-height:135px;margin:0 0 14px;display:block;line-height:1.55;resize:vertical}
-input::placeholder,textarea::placeholder{color:#69736a;opacity:1}
+input::placeholder,textarea::placeholder{color:#695b62;opacity:1}
 input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{
- outline:3px solid #b7d1c5;outline-offset:1px;border-color:var(--field-focus);
+ outline:3px solid #bda6b1;outline-offset:1px;border-color:var(--field-focus);
  background:#fff;
 }
 .guided-filled{border:1.5px solid var(--field-border)!important;background:var(--field)!important}
 .guided-needed{border:2px solid #b47722!important;background:#fff4dd!important}
-button.primary{font-size:16px;min-height:50px;border-radius:10px;background:#31695b}
+button.primary{font-size:16px;min-height:50px;border-radius:10px;background:#78465e}
 #smartParse{display:flex;justify-content:center;gap:9px;align-items:center}
 .helpPanel{border:0;margin:10px 0 0;padding:0;background:transparent;font-size:13px}
 .helpPanel summary{width:fit-content;color:var(--accent-dark);font-weight:600;min-height:36px;padding:8px 0}
-.helpBody{line-height:1.55;background:#f1f4ee;border-radius:10px;padding:12px 15px;margin:4px 0 10px;color:var(--muted)}
+.helpBody{line-height:1.55;background:#f5ecee;border-radius:10px;padding:12px 15px;margin:4px 0 10px;color:var(--muted)}
 .helpBody p{margin:0 0 10px}.helpBody p:last-child{margin:0}.helpBody ol{padding-left:19px;margin:0}.helpBody li+li{margin-top:7px}
 .smartExamples{display:grid;gap:7px;margin:10px 0}
 .smartExamples button{text-align:left;font-size:13px;line-height:1.45;background:white;border:1px solid var(--line);padding:10px;min-height:42px}
@@ -136,23 +136,23 @@ button.primary{font-size:16px;min-height:50px;border-radius:10px;background:#316
 #shareOptionLabel{min-height:30px;font-size:13px;color:var(--muted);line-height:1.5}
 .shareOptions{padding:5px 0;border:0;margin-top:8px}
 .shareChoice{padding:12px;background:var(--soft);border-radius:8px}
-.result{border:0;background:#f1f4ee;}
+.result{border:0;background:#f5ecee;}
 #addAnother{margin-top:12px}
 #moreSmart{margin:0 0 12px;min-height:110px}
 .clearArea{margin-top:8px;padding-top:9px}
 .seoInfo{margin-top:54px}
 @media(max-width:520px){main{padding:16px 14px 30px}.hero{padding-bottom:9px}.progress{margin-bottom:5px}.card{padding:17px}.smart textarea{min-height:123px}.promptLabel{font-size:20px}}
 </style><style>
-/* Coastal editorial design system — warm paper, ocean green, restrained clay accent. */
+/* Editorial rose palette — warm ivory, muted plum, dusty rose and taupe. */
 :root{
- --ink:#24352f;--muted:#586b63;--accent:#285f53;--accent-dark:#184b40;
- --soft:#edf4ef;--line:#d9e2dc;--field:#fcf7ec;--field-border:#778d82;--field-focus:#245e51;
- --paper:#f7f5ee;--clay:#ad6953;--shadow:0 12px 40px rgba(34,59,45,.075);
+ --ink:#392c33;--muted:#695b62;--accent:#78465e;--accent-dark:#563247;
+ --soft:#f2e6e9;--line:#e5d9de;--field:#fffaf5;--field-border:#a48796;--field-focus:#78465e;
+ --paper:#faf6f1;--clay:#9b6775;--shadow:0 12px 40px rgba(57,44,51,.075);
  --radius-card:24px;--radius-control:12px;
 }
 html{color-scheme:light}
 body{
- background:radial-gradient(ellipse at 50% 0%,#e9f1e9 0%,rgba(233,241,233,0) 38rem),var(--paper);
+ background:radial-gradient(ellipse at 50% 0%,#efe0e6 0%,rgba(239,224,230,0) 38rem),var(--paper);
  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%;
 }
@@ -164,36 +164,36 @@ main{max-width:620px;padding:32px 22px 56px;}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(36px,7vw,52px);line-height:1.12;letter-spacing:-.055em;margin:17px 0 10px;}
 .hero .lead{font-size:15px;line-height:1.55;max-width:350px;margin:auto;color:var(--muted);}
 .progress{justify-content:space-between;gap:10px;padding:0 4px;margin:0 0 14px;}
-.progress span{position:relative;width:33.33%;text-align:center;padding:10px 0 0;border-top:3px solid #d2ddd5;border-radius:0;font-size:12px;font-weight:550;letter-spacing:.005em;}
+.progress span{position:relative;width:33.33%;text-align:center;padding:10px 0 0;border-top:3px solid #e5d9de;border-radius:0;font-size:12px;font-weight:550;letter-spacing:.005em;}
 .progress [aria-current]{background:transparent;border-top-color:var(--accent);font-weight:750;color:var(--accent-dark);border-radius:0;}
-body[data-stage=review] #stepStart,body[data-stage=result] #stepStart,body[data-stage=result] #stepReview{border-top-color:#8da99d;}
-.card{background:#fff;border:1px solid #e2e6de;border-radius:var(--radius-card);padding:26px;margin:0 0 14px;box-shadow:var(--shadow);}
-.smart{border:1px solid #d5e0d8;}
+body[data-stage=review] #stepStart,body[data-stage=result] #stepStart,body[data-stage=result] #stepReview{border-top-color:#a48796;}
+.card{background:#fff;border:1px solid #e5d9de;border-radius:var(--radius-card);padding:26px;margin:0 0 14px;box-shadow:var(--shadow);}
+.smart{border:1px solid #e5d9de;}
 .promptLabel,#expenseCard h2,#finalSplit h2{font-size:24px;letter-spacing:-.045em;line-height:1.3;color:var(--ink);font-weight:700;}
 .promptLabel{margin-bottom:15px;}
-label.field,.field>label{font-size:13px;letter-spacing:.005em;color:#3b5147;font-weight:700;}
+label.field,.field>label{font-size:13px;letter-spacing:.005em;color:#4f3943;font-weight:700;}
 .field input,.field select{margin-top:8px;}
 input:not([type=checkbox]):not([type=radio]),select,textarea,.smart textarea,#moreSmart{
  border-radius:var(--radius-control);border:1.5px solid var(--field-border);background:var(--field);
  padding:14px 16px;min-height:52px;box-shadow:none;font-size:16px;color:var(--ink);
 }
 .smart textarea{min-height:140px;border-width:2px;line-height:1.65;margin-bottom:16px;}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8cabc;outline-offset:3px;}
-input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{background:white;border-color:var(--accent);outline:3px solid #a8cabc;}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b995a8;outline-offset:3px;}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{background:white;border-color:var(--accent);outline:3px solid #b995a8;}
 .guided-filled{border:1.5px solid var(--field-border)!important;background:var(--field)!important;}
 .guided-needed{border:2px solid #a66b29!important;background:#fff4dd!important;}
 button{font-family:inherit;min-height:46px;}
-button.primary,#share{background:var(--accent);color:white;border:1px solid var(--accent);border-radius:var(--radius-control);font-weight:700;min-height:52px;box-shadow:0 3px 8px #285f5317;transition:background .15s,transform .15s;}
+button.primary,#share{background:var(--accent);color:white;border:1px solid var(--accent);border-radius:var(--radius-control);font-weight:700;min-height:52px;box-shadow:0 3px 8px #78465e17;transition:background .15s,transform .15s;}
 button.primary:hover,#share:hover{background:var(--accent-dark);}
 button.primary:active,#share:active{transform:translateY(1px);}
 #smartParse span{font-size:19px;line-height:1;font-weight:400;}
 .manualChoice{margin:0 0 22px;}
-.manualChoice #manualToggle{min-height:50px;background:transparent;border:1px solid #a8b8ad;border-radius:var(--radius-control);text-decoration:none;font-size:14px;font-weight:650;transition:background .15s;}
-.manualChoice #manualToggle:hover,.manualStart:hover{background:#e9f0e8;}
-.manualStart{border:1px solid #a8b8ad;border-radius:var(--radius-control);font-size:14px;min-height:48px;}
+.manualChoice #manualToggle{min-height:50px;background:transparent;border:1px solid #bda6b1;border-radius:var(--radius-control);text-decoration:none;font-size:14px;font-weight:650;transition:background .15s;}
+.manualChoice #manualToggle:hover,.manualStart:hover{background:#efe0e6;}
+.manualStart{border:1px solid #bda6b1;border-radius:var(--radius-control);font-size:14px;min-height:48px;}
 .helpPanel{margin-top:13px;}
 .helpPanel summary{font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:11px 0;}
-.helpBody{background:#f1f5ee;padding:15px 16px;border-radius:12px;line-height:1.6;}
+.helpBody{background:#f5ecee;padding:15px 16px;border-radius:12px;line-height:1.6;}
 .privacyLine{font-size:12px;color:var(--muted);margin:12px 0 0;}
 #groupCard,#savedCard,#moreExpenses{box-shadow:none;padding:16px 20px;border-radius:16px;}
 #groupCard summary,#savedCard summary,#moreExpenses summary{min-height:40px;line-height:40px;font-weight:650;color:var(--ink);}
@@ -206,13 +206,13 @@ button.primary:active,#share:active{transform:translateY(1px);}
 #reviewClear,.clearBtn{min-height:44px;text-decoration:underline;text-underline-offset:3px;border:0;background:transparent;}
 .row{gap:12px;}
 .actions{gap:8px;}
-.mini{min-height:44px;padding:8px 12px;border-color:#d5ded7;}
-#copy{background:white;border:1px solid #a8b8ad;border-radius:12px;color:var(--accent-dark);font-weight:700;min-height:52px;}
-.result{background:#f6f8f3;border:1px solid #e0e8df;border-radius:16px;padding:16px;white-space:normal;line-height:1.55;overflow-wrap:anywhere;font-size:14px;margin:0;display:flex;flex-direction:column;gap:8px;}
+.mini{min-height:44px;padding:8px 12px;border-color:#e5d9de;}
+#copy{background:white;border:1px solid #bda6b1;border-radius:12px;color:var(--accent-dark);font-weight:700;min-height:52px;}
+.result{background:#f5ecee;border:1px solid #e5d9de;border-radius:16px;padding:16px;white-space:normal;line-height:1.55;overflow-wrap:anywhere;font-size:14px;margin:0;display:flex;flex-direction:column;gap:8px;}
 .resultGreeting{font-size:15px;font-weight:650;color:var(--ink);}
 .resultSectionLabel{font-size:13px;color:var(--accent-dark);font-weight:750;}
 .resultSmall{font-size:12px;color:var(--muted);line-height:1.5;}
-.paymentRow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;background:white;padding:12px;border-radius:10px;border:1px solid #e4ebe2;white-space:normal;}
+.paymentRow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;background:white;padding:12px;border-radius:10px;border:1px solid #e5d9de;white-space:normal;}
 .paymentWho{font-size:14px;line-height:1.4;overflow-wrap:anywhere;}
 .paymentAmount{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-dark);}
 .paymentVenmo{grid-column:1/-1;font-size:12px;color:var(--muted);}
@@ -221,7 +221,7 @@ button.primary:active,#share:active{transform:translateY(1px);}
 #shareOptionLabel{min-height:44px;line-height:44px;}
 .shareChoice{margin-top:5px;}
 #nextExpense{margin-top:14px!important;}
-.seoInfo{border-top:1px solid #d5dfd5;margin:55px 0 12px;padding:24px 4px 0;}
+.seoInfo{border-top:1px solid #e5d9de;margin:55px 0 12px;padding:24px 4px 0;}
 .seoInfo h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:400;letter-spacing:-.03em;color:var(--ink);margin-bottom:12px;}
 .seoInfo p{font-size:14px;margin:12px 0;line-height:1.65;}
 .siteFooter{border-top:1px solid var(--line);padding:18px 0 0;font-size:12px;}
@@ -250,11 +250,11 @@ button.primary:active,#share:active{transform:translateY(1px);}
 </style><style>
 /* Progressive help: native disclosure, no added requests or dependencies. */
 .choiceOr{display:flex;gap:12px;align-items:center;justify-content:center;font-size:12px;color:var(--muted);font-weight:650;letter-spacing:.05em;margin:0 0 11px}
-.choiceOr:before,.choiceOr:after{content:"";height:1px;background:#c6d2c8;flex:1}
+.choiceOr:before,.choiceOr:after{content:"";height:1px;background:#e5d9de;flex:1}
 #manualToggle{display:flex;align-items:center;justify-content:center;gap:10px}
 .helpPanel summary{font-size:13px;color:var(--accent-dark);font-weight:650;text-decoration:underline;text-underline-offset:3px;min-height:44px;line-height:22px;padding:11px 0;list-style:none}
 .helpPanel summary::-webkit-details-marker{display:none}
-.helpPanel summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;border:1px solid #8da99d;border-radius:50%;width:17px;height:17px;margin-right:7px;font-size:12px;text-decoration:none;vertical-align:middle}
+.helpPanel summary::before{content:"?";display:inline-flex;align-items:center;justify-content:center;border:1px solid #a48796;border-radius:50%;width:17px;height:17px;margin-right:7px;font-size:12px;text-decoration:none;vertical-align:middle}
 .helpPanel[open]>summary::after{content:" −";text-decoration:none}
 .helpBody p{margin:0 0 12px}
 .helpBody strong{color:var(--ink)}
@@ -324,13 +324,13 @@ button.primary:active,#share:active{transform:translateY(1px);}
 }
 #moreReview.batchReview{margin-top:16px}
 .batchReview .batchHeading{margin:0;font-size:18px;font-weight:750;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
-.batchReview .batchItem{background:#f5f8f2;border:1px solid #dce6dc;border-radius:14px;padding:15px 14px;min-width:0}
+.batchReview .batchItem{background:#f5ecee;border:1px solid #e5d9de;border-radius:14px;padding:15px 14px;min-width:0}
 .batchReview .batchItemHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;margin:0 0 10px}
 .batchReview .batchExpenseName{font-size:15px;font-weight:700;overflow-wrap:anywhere;min-width:0}
 .batchReview .batchTotal{font-size:25px;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--accent-dark);white-space:nowrap;line-height:1.2}
 .batchReview .batchMeta{margin:0 0 5px;font-size:14px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
 .batchReview .batchMeta strong{color:var(--ink);font-weight:650}
-.batchReview .batchPeople{margin:9px 0 0;padding:8px 0 0;border:0;border-top:1px solid #dce6dc;border-radius:0;background:transparent}
+.batchReview .batchPeople{margin:9px 0 0;padding:8px 0 0;border:0;border-top:1px solid #e5d9de;border-radius:0;background:transparent}
 .batchReview .batchPeople summary{font-size:13px;line-height:1.4;min-height:32px;padding:7px 0;color:var(--accent-dark);font-weight:650;cursor:pointer}
 .batchReview .batchNames{font-size:13px;line-height:1.5;margin:2px 0 4px;color:var(--muted);overflow-wrap:anywhere}
 .batchReview .batchRename{background:#faf6eb;padding:10px 12px;border-radius:10px;font-size:12px;color:#5f6253;line-height:1.45;overflow-wrap:anywhere}
@@ -344,27 +344,27 @@ button.primary:active,#share:active{transform:translateY(1px);}
 @media(max-width:350px){.batchReview .batchItem{padding:12px}.batchReview .batchTotal{font-size:23px}}
 
 /* Results stay readable on small screens; disclosure state is independent of sharing. */
-.result .resultDisclosure{border:1px solid #dce5dc;border-radius:12px;background:white;padding:0;margin:3px 0;min-width:0;overflow:hidden}
+.result .resultDisclosure{border:1px solid #e5d9de;border-radius:12px;background:white;padding:0;margin:3px 0;min-width:0;overflow:hidden}
 .result .resultDisclosure>summary{font-size:14px;font-weight:700;color:var(--accent-dark);padding:12px 13px;min-height:44px;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
 .result .detailContent{padding:0 10px 10px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.result .detailExpense{border:1px solid #e0e8dd;background:#f6f8f3;border-radius:10px;padding:12px;min-width:0}
+.result .detailExpense{border:1px solid #e5d9de;background:#f5ecee;border-radius:10px;padding:12px;min-width:0}
 .result .detailExpenseHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 8px;margin-bottom:8px}
 .result .detailExpenseHead h3{font-size:14px;line-height:1.35;margin:0;font-weight:700;overflow-wrap:anywhere;min-width:0}
 .result .detailExpenseTotal{font-size:22px;line-height:1.25;font-weight:750;letter-spacing:-.035em;white-space:nowrap;color:var(--accent-dark);font-variant-numeric:tabular-nums}
 .result .detailValueRow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px;padding:4px 0;font-size:13px;line-height:1.4;min-width:0}
 .result .detailValueLabel{color:var(--muted);overflow-wrap:anywhere;min-width:0}
 .result .detailValueAmount{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
-.result .detailRows{border-bottom:1px solid #e0e8dd;margin-bottom:4px;padding-bottom:4px}
-.result .detailExpense .resultDisclosure{border:0;background:transparent;border-top:1px solid #dce5dc;border-radius:0;margin:5px 0 0}
+.result .detailRows{border-bottom:1px solid #e5d9de;margin-bottom:4px;padding-bottom:4px}
+.result .detailExpense .resultDisclosure{border:0;background:transparent;border-top:1px solid #e5d9de;border-radius:0;margin:5px 0 0}
 .result .detailExpense .resultDisclosure>summary{font-size:12px;padding:9px 0;min-height:36px}
 .result .detailNested{padding:0 0 5px}
 .result .detailNames{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 5px}
-.result .detailName{background:white;border:1px solid #e0e8dd;border-radius:7px;padding:4px 7px;max-width:100%;overflow-wrap:anywhere;font-size:12px}
+.result .detailName{background:white;border:1px solid #e5d9de;border-radius:7px;padding:4px 7px;max-width:100%;overflow-wrap:anywhere;font-size:12px}
 .result .detailGift{background:#f8f2e5;border:1px solid #eee1c4;border-radius:8px;padding:9px 10px;margin-top:7px;min-width:0}
 .result .detailGiftTitle{font-size:13px;overflow-wrap:anywhere;color:#5d5947}
 .result .detailGiftMeta{font-size:12px;line-height:1.45;color:#74705b;margin:3px 0 0}
 .result .detailGift .resultDisclosure{border-top-color:#eadfc8}
-.result .balanceRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #e4ebe2;min-width:0}
+.result .balanceRow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #e5d9de;min-width:0}
 .result .balanceRow:last-child{border-bottom:0}
 .result .balanceWho{display:flex;flex-direction:column;gap:2px;font-size:13px;min-width:0;overflow-wrap:anywhere}
 .result .balanceStatus{font-size:12px;color:var(--muted);font-weight:400}
@@ -377,7 +377,7 @@ button.primary:active,#share:active{transform:translateY(1px);}
 #groupCard>summary>span:first-child{min-width:0}
 .groupRenameLabel{font-size:12px;font-weight:650;color:var(--accent-dark);white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 .payerLabelRow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.payerLabelRow>label{font-size:13px;color:#3b5147;font-weight:700}
+.payerLabelRow>label{font-size:13px;color:#4f3943;font-weight:700}
 .editNamesQuick{font-size:13px;font-weight:650;color:var(--accent-dark);background:transparent;border:0;padding:5px 0;text-decoration:underline;text-underline-offset:3px;min-height:36px;white-space:nowrap}
 .nameHint{font-size:12px;color:var(--muted);margin:13px 0 3px;line-height:1.45}
 .travelerName{min-width:0;overflow-wrap:anywhere}
@@ -387,8 +387,61 @@ button.primary:active,#share:active{transform:translateY(1px);}
 .traveler.renaming .mini{flex:0 1 auto}
 .inlineNameError{color:#9a3412;font-size:12px;line-height:1.4;margin:0;flex:1 1 100%}
 .inlineNameError:empty{display:none}
+
+/* Independent, one-amount shortcut for equal group splits. */
+.quickSplit{margin:0 0 18px}
+.quickToggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 17px;border:1px solid #bda6b1;border-radius:14px;background:#f2e6e9;color:var(--accent-dark);font-size:16px;font-weight:750;min-height:54px;text-align:left;box-shadow:none}
+.quickToggle:hover{background:#efe0e6}
+#quickToggleIcon{font-size:21px;line-height:1}
+#quickPanel{margin:10px 0 0;padding:clamp(14px,4vw,22px)}
+#quickPanel h2{font-size:24px;letter-spacing:-.04em;line-height:1.25;margin:0 0 18px}
+.quickLabel{font-size:14px;color:var(--ink);font-weight:650;display:block;margin:0 0 7px}
+.quickInputWrap{position:relative;display:flex;align-items:center}
+.quickInputWrap>span{position:absolute;left:16px;font-size:20px;font-weight:650;color:var(--accent-dark);pointer-events:none}
+#quickAmount{width:100%;padding-left:37px;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.quickGroup{border:0;padding:0;margin:18px 0 0;min-width:0}
+.quickGroup legend{padding:0}
+.quickSizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(62px,1.4fr);gap:5px}
+.quickSizes button{min-width:0;padding:9px 2px;min-height:46px;border:1px solid #bda6b1;background:#fff;color:var(--accent-dark);border-radius:9px;font-size:15px;font-weight:700;box-shadow:none}
+.quickSizes button[aria-pressed="true"]{background:var(--accent-dark);color:white;border-color:var(--accent-dark)}
+#quickOtherWrap{margin-top:12px}
+#quickOther{width:100%;font-size:16px}
+.quickError{color:#9a3412;font-size:13px;margin:7px 0 0}
+.quickError:empty,.quickCopyStatus:empty{display:none}
+.quickResult{background:#f5ecee;border:1px solid #e5d9de;border-radius:14px;padding:20px 14px;margin-top:16px;text-align:center;min-width:0}
+.quickResultLabel{font-size:14px;font-weight:650;color:var(--muted);display:block;margin:0 0 6px}
+.quickEach{display:block;font-size:clamp(32px,9vw,46px);line-height:1.2;letter-spacing:-.045em;color:var(--accent-dark);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.quickAmountRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;font-size:15px}
+.quickAmountRow strong{font-size:22px;font-variant-numeric:tabular-nums;color:var(--accent-dark)}
+.quickNote{font-size:12px;color:var(--muted);margin:5px 0 0}
+.quickCopy{margin-top:15px;width:100%;min-height:45px;background:white;color:var(--accent-dark);border:1px solid #bda6b1;border-radius:11px;font-weight:700}
+.quickCopyStatus{font-size:12px;color:var(--accent-dark);margin:7px 0 0}
+body.quickOpen .progress,body.quickOpen #smartSplit,body.quickOpen .manualChoice,body.quickOpen #manualCalculator,body.quickOpen #saveDock{display:none!important}
+body.quickOpen{padding-bottom:0!important}
+body.quickOpen .quickToggle{border:0;background:transparent;padding:6px 3px;min-height:44px;font-size:14px;font-weight:650;justify-content:flex-start}
+body.quickOpen #guidedBack,body.quickOpen #choiceMenu{display:none!important}
+/* Show just the entry choices until a path is selected. */
+body[data-stage="start"][data-choice="menu"] #smartSplit,
+body[data-stage="start"][data-choice="menu"] .progress,
+body:not([data-choice="guided"]) #guidedBack,
+body[data-choice="guided"] #quickSplit,
+body[data-choice="guided"] #choiceMenu,
+body:not([data-stage="start"]) #quickSplit,
+body:not([data-stage="start"]) #choiceMenu,
+body:not([data-stage="start"]) #guidedBack{display:none!important}
+body[data-stage="start"][data-choice="menu"] .quickSplit{margin-bottom:12px}
+#choiceMenu{display:grid;gap:12px;margin:0}
+#choiceMenu .choiceButton,#quickToggle{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px;width:100%;min-height:62px;padding:16px 18px;border:1px solid #bda6b1;border-radius:14px;color:var(--accent-dark);background:#fff;font-size:16px;font-weight:700;line-height:1.35;box-shadow:none;text-decoration:none}
+#quickToggle{background:#eddee5}
+#choiceMenu .choiceButton:hover,#quickToggle:hover{background:#efe0e6}
+#choiceMenu .choiceButton span:last-child,#quickToggleIcon{font-size:21px;font-weight:400;flex-shrink:0}
+#choiceMenu .privacyLine{margin:2px 0 0;text-align:center}
+#choiceMenu #resumeResult{justify-self:center}
+#guidedBack{margin:0 0 8px;padding:8px 3px;min-height:44px;text-align:left}
+body.quickOpen #quickToggle{border:0;background:transparent;padding:6px 3px;min-height:44px;font-size:14px;font-weight:650;justify-content:flex-start}
+
 </style></head>
-<body><main>
+<body data-stage="start" data-choice="menu"><main>
 <header class="hero">
 <a class="brand" href="/" aria-label="GirlSplitTheBill home">Girl<span class="wordmarkAccent">Split</span>TheBill<span class="brandSeason" id="brandSeason" data-season="winter" aria-hidden="true"><span class="buddyBody"></span><span class="buddyAccessory"></span><span class="buddyFace"><span class="buddyEyes"></span><span class="buddyCheeks"></span><span class="buddySmile"></span></span></span></a>
 <script>
@@ -402,17 +455,34 @@ button.primary:active,#share:active{transform:translateY(1px);}
 <h1>Split the bill, fairly.</h1>
 <p class="lead">A free bill splitter for dinners, trips and shared expenses.</p>
 </header>
+<section id="quickSplit" class="quickSplit" aria-label="Quick split">
+<button type="button" id="quickToggle" class="quickToggle" aria-expanded="false" aria-controls="quickPanel"><span id="quickToggleLabel">Quick split</span><span id="quickToggleIcon" aria-hidden="true">→</span></button>
+<div id="quickPanel" class="card hidden">
+<h2 id="quickHeading" tabindex="-1">Quick split</h2>
+<label for="quickAmount" class="quickLabel">Total bill (including tip)</label>
+<div class="quickInputWrap"><span aria-hidden="true">$</span><input id="quickAmount" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="20"></div>
+<fieldset class="quickGroup"><legend class="quickLabel">How many people?</legend><div class="quickSizes" id="quickSizes"><button type="button" data-count="2" aria-label="2 people" aria-pressed="true">2</button><button type="button" data-count="3" aria-label="3 people" aria-pressed="false">3</button><button type="button" data-count="4" aria-label="4 people" aria-pressed="false">4</button><button type="button" data-count="6" aria-label="6 people" aria-pressed="false">6</button><button type="button" data-count="other" aria-pressed="false" aria-controls="quickOtherWrap">Other</button></div></fieldset>
+<div id="quickOtherWrap" class="hidden"><label for="quickOther" class="quickLabel">Number of people</label><input id="quickOther" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="e.g. 5"></div>
+<p id="quickError" class="quickError" role="status"></p>
+<div id="quickResult" class="quickResult hidden" aria-live="polite" aria-atomic="true"><span id="quickResultLabel" class="quickResultLabel">Each person pays</span><strong id="quickEach" class="quickEach"></strong><div id="quickUneven" class="hidden"><div class="quickAmountRow"><span id="quickP1Label"></span><strong id="quickP1"></strong></div><div class="quickAmountRow"><span id="quickP2Label"></span><strong id="quickP2"></strong></div><p class="quickNote">Shares differ by one cent to match the total exactly.</p></div><button type="button" id="quickCopy" class="quickCopy">Copy split</button><p id="quickCopyStatus" class="quickCopyStatus" role="status"></p></div>
+</div></section>
+<button id="guidedBack" type="button" class="quiet" aria-label="Return to all split options">← Other split options</button>
 <div class="progress" aria-label="Progress"><span id="stepStart" aria-current="step">1. Describe</span><span id="stepReview">2. Review</span><span id="stepResult">3. Results</span></div>
 <section class="card smart" id="smartSplit">
 <label for="smartText" class="promptLabel">Help me enter my expenses</label><textarea id="smartText" maxlength="1000" placeholder="Sarah paid $120 for dinner for 4 people..."></textarea>
 <button id="smartParse" class="primary wide" type="button">Continue <span aria-hidden="true">→</span></button>
 <details class="helpPanel examples" id="describeHelp"><summary>I’m lost</summary><div class="helpBody"><p><strong>What should I type?</strong> Tell us who paid, how much, what it was for and how many people shared it. Tap an example to try it:</p><div class="smartExamples"><button type="button">Sarah paid $120 for dinner for 4 people</button><button type="button">I paid 277.63 for 4 Sarah, Jen and Lucy</button><button type="button">I paid for Jess and Kiara 200 for dinner</button><button type="button">Split $120 between 5 friends</button><button type="button">Split $2,400 rent between 3 roommates</button></div><p><strong>What if there are several expenses?</strong> Separate them with a semicolon, or add one at a time.</p><p><strong>What if something isn’t recognized?</strong> Try a shorter description, or choose Enter expenses myself. You’ll be able to edit the information before calculating.</p><p><strong>Is my description private?</strong> Your description stays on this device.</p></div></details>
 <div id="smartStatus" class="smartStatus hint" role="status" aria-live="polite"></div>
-<div id="smartFilledNotice" class="hidden" style="margin-top:12px;padding:14px;border:2px solid #397b55;border-radius:12px;background:#eaf5ef;color:#245e43"><strong>✓ Calculator filled — not saved yet</strong><p id="smartFilledText" role="status" aria-live="polite"></p><a href="#expenseHeading" id="smartReviewLink" style="display:block;padding:12px;background:#286e65;color:white;text-align:center;border-radius:8px;font-weight:bold">Review your expense ↓</a></div><div id="smartPreview" class="smartPreview guided-review hidden"><div id="smartDetails" class="smartFacts"></div><p class="hint" id="smartAssumption"></p><div id="smartChoice" class="hidden"></div><button id="smartApply" class="primary wide" type="button" style="margin-top:10px">Fill calculator &amp; review</button></div>
+<div id="smartFilledNotice" class="hidden" style="margin-top:12px;padding:14px;border:2px solid #397b55;border-radius:12px;background:#eaf5ef;color:#245e43"><strong>✓ Calculator filled — not saved yet</strong><p id="smartFilledText" role="status" aria-live="polite"></p><a href="#expenseHeading" id="smartReviewLink" style="display:block;padding:12px;background:var(--accent);color:white;text-align:center;border-radius:8px;font-weight:bold">Review your expense ↓</a></div><div id="smartPreview" class="smartPreview guided-review hidden"><div id="smartDetails" class="smartFacts"></div><p class="hint" id="smartAssumption"></p><div id="smartChoice" class="hidden"></div><button id="smartApply" class="primary wide" type="button" style="margin-top:10px">Fill calculator &amp; review</button></div>
 <p class="privacyLine">No account needed</p>
 </section>
-<section class="manualChoice"><div class="choiceOr" aria-hidden="true"><span>OR</span></div><button type="button" id="manualToggle" class="manualStart" aria-expanded="false" aria-controls="manualCalculator">Enter expenses myself <span aria-hidden="true">→</span></button><button id="resumeResult" type="button" class="quiet hidden">View saved split</button></section>
-<div id="manualCalculator" class="hidden"><button id="backStart" type="button" class="quiet">← Start screen</button><button id="backResults" type="button" class="quiet hidden">← Return to saved split</button><div id="manualNotice" class="manualNotice" role="status">Add your people and expenses below.</div>
+<section id="choiceMenu" class="manualChoice" aria-label="Other ways to split">
+<button id="guidedToggle" type="button" class="choiceButton" aria-expanded="false" aria-controls="smartSplit"><span>Help me enter my expenses</span><span aria-hidden="true">→</span></button>
+<button type="button" id="manualToggle" class="choiceButton" aria-expanded="false" aria-controls="manualCalculator"><span>Enter expenses myself</span><span aria-hidden="true">→</span></button>
+<button id="resumeResult" type="button" class="quiet hidden">View saved split</button>
+<p class="privacyLine">No account needed</p>
+</section>
+<div id="manualCalculator" class="hidden"><button id="backStart" type="button" class="quiet">← Other split options</button><button id="backResults" type="button" class="quiet hidden">← Return to saved split</button><div id="manualNotice" class="manualNotice" role="status">Add your people and expenses below.</div>
 
 
 <details class="card" id="groupCard"><summary><span><strong>Your group</strong> <span class="hint" id="groupCount"></span></span><span id="groupRenameLabel" class="groupRenameLabel hidden">Edit names</span></summary><div class="detailBody">
@@ -727,9 +797,11 @@ E("share").onclick=async function(){
 
 var smartDraft=null,smartActive=false;
 function updateSplitNote(){var p=selected(),t=totalInput();E('splitDefault').textContent=(mode()==='equal'?'Equal split':'Custom split')+' · '+p.length+' sharing'+(mode()==='equal'&&p.length&&t>0?' · '+money(t/p.length)+' each':'');}
-function setStage(stage){
+function setStage(stage,choice){
  var previousStage=document.body.dataset.stage;
  document.body.dataset.stage=stage;
+ document.body.dataset.choice=stage==='start'&&choice==='guided'?'guided':'menu';
+ E('guidedToggle').setAttribute('aria-expanded',String(stage==='start'&&choice==='guided'));
  if(previousStage!==stage)document.querySelectorAll('details.helpPanel[open]').forEach(function(panel){panel.open=false;});
  E('manualCalculator').classList.toggle('hidden',stage==='start');
  E('manualToggle').setAttribute('aria-expanded',String(stage!=='start'));E('backResults').classList.toggle('hidden',stage!=='review'||!state.expenses.length);E('resumeResult').classList.toggle('hidden',!state.expenses.length);
@@ -737,10 +809,14 @@ function setStage(stage){
  if(stage==='result'){E('groupCard').open=false;E('advanced').open=false;E('moreExpenses').open=false;E('savedCard').open=false;}
  if(stage==='review'){E('advanced').open=false;updateSplitNote();}
 }
+function openGuided(scroll){smartReset();setStage('start','guided');if(scroll)guideGo(E('smartSplit'));}
+function returnToChoices(){setStage('start');guideGo(E('quickSplit'));}
+E('guidedToggle').onclick=function(){openGuided(true);};
+E('guidedBack').onclick=returnToChoices;
 function openManual(message,scroll){setStage('review');E('manualNotice').textContent=/Finish or cancel/.test(message||'')?message:'';if(scroll){E('groupCard').open=true;guideGo(E('groupCard'));}}
 E('editNamesQuick').onclick=function(){E('groupCard').open=true;guideGo(E('groupCard'));};
 E('manualToggle').onclick=function(){openManual('',true)};E('resumeResult').onclick=function(){setStage('result');guideGo(E('finalSplit'))};
-E('backStart').onclick=function(){if(editing>=0||E('amount').value||E('description').value||E('tip').value||E('payer').value){if(!confirm('Discard the unsaved expense? Saved expenses are kept.'))return;clearForm();}setStage('start');guideGo(E('smartSplit'));};
+E('backStart').onclick=function(){if(editing>=0||E('amount').value||E('description').value||E('tip').value||E('payer').value){if(!confirm('Discard the unsaved expense? Saved expenses are kept.'))return;clearForm();}returnToChoices();};
 E('backResults').onclick=function(){if(editing>=0||E('amount').value||E('description').value||E('tip').value||E('payer').value){if(!confirm('Discard the unsaved expense?'))return;clearForm();}setStage('result');guideGo(E('finalSplit'));};
 E('nextExpense').onclick=function(){E('moreExpenses').open=true;guideGo(E('moreExpenses'));};
 E('addAnother').onclick=function(){
@@ -985,7 +1061,7 @@ function askExistingGroup(d){
  E('smartAssumption').textContent='Your saved split has '+state.people.length+' people, but this expense is for '+d.count+'.';
  var heading=document.createElement('p');heading.style.fontWeight='750';heading.textContent='Is this a new split?';box.append(heading);
  var start=document.createElement('button');start.type='button';start.className='primary wide';start.textContent='Start a new split for '+d.count;box.append(start);
- start.onclick=function(){if(smartDraft!==d)return;if(clearAll()){E('smartText').value=original;E('smartText').dispatchEvent(new Event('input'));E('smartParse').click();}};
+ start.onclick=function(){if(smartDraft!==d)return;if(clearAll()){openGuided(false);E('smartText').value=original;E('smartText').dispatchEvent(new Event('input'));E('smartParse').click();}};
  var existing=document.createElement('button');existing.type='button';existing.className='wide';existing.style.marginTop='8px';existing.textContent=d.count<=state.people.length?'Add to saved split':'View saved split';box.append(existing);
  existing.onclick=function(){
   if(smartDraft!==d)return;
@@ -1005,10 +1081,64 @@ E('smartParse').onclick=function(){smartReset();smartEvent('smart_split_started'
 E('smartApply').onclick=function(){var d=smartDraft;if(!d||d.needsPayerChoice)return;if(editing>=0||E('amount').value||E('description').value){if(!confirm('Replace the unsaved expense form? Saved expenses will stay unchanged.'))return}if(state.people.length&&d.count&&!d.participants&&state.people.length!==d.count){E('smartStatus').textContent='Your existing group has a different number of people. Adjust the group manually before applying.';return}if(state.people.length&&d.payer&&!state.people.some(n=>n.toLowerCase()===d.payer.toLowerCase())){E('smartStatus').textContent='The payer is not in your existing group. Add or rename that person manually first.';return}if(state.people.length&&d.names&&!d.names.every(n=>state.people.some(p=>p.toLowerCase()===n.toLowerCase()))){E('smartStatus').textContent='The names differ from your current group. Review your group before continuing.';return}if(!state.people.length){if(d.names)state.people=d.names.slice();else{if(d.payer)state.people.push(d.payer);for(var i=state.people.length;i<d.count;i++)state.people.push('Person '+(i+1));}}suggestActivity(d.activity);clearForm();renderTravelers();E('description').value=d.description;E('amount').value=d.amount;E('payer').value=state.people.find(n=>n.toLowerCase()===d.payer.toLowerCase())||'';if(typeof E('payer').onchange==='function')E('payer').onchange();if(d.participants){renderParticipants(d.participants.map(n=>state.people.find(p=>p.toLowerCase()===n.toLowerCase())||n));E('advanced').open=d.participants.length!==state.people.length;}smartActive=true;smartEvent('smart_split_prefilled');smartReset();openManual('Review your expense before calculating.',false);if(d.participants)E('advanced').open=d.participants.length!==state.people.length;E('groupCard').open=!!d.names||!d.count||state.people.length<2;guideClear();['trip','description','amount'].forEach(id=>guideMark(E(id),!E(id).value));guideMark(E('payer'),!E('payer').value);guideMark(E('travelers'),state.people.length<2);E('reviewFilled').textContent=!d.payer?'Amount recognized — choose who paid':E('trip').value||'Expense recognized';E('reviewFilled').classList.remove('hidden');E('saveDock').classList.remove('hidden');E('smartFilledText').textContent=E('reviewFilled').textContent+'. '+(d.participants?'Shared by '+d.participants.join(', ')+'. ':'')+'Review the highlighted fields and tap Add expense & calculate.';E('smartFilledNotice').classList.remove('hidden');E('smartReviewLink').onclick=function(ev){ev.preventDefault();openManual('Review your expense, then add it to calculate.',false);guideGo(E('expenseHeading'));};document.activeElement.blur();guideGo(!d.payer&&state.people.length>=2?E('payer'):E('groupCard').open?E('groupCard'):E('expenseHeading'));};
 
 [E("totalsOnly"),E("withDetails")].forEach(function(el){el.onchange=function(){E("shareOptionLabel").textContent=E("withDetails").checked?"Share options · With details":"Share options · Totals only";if(state.expenses.length)renderResult()}});
-load();renderTravelers();renderExpenses();if(state.expenses.length){calculate();setStage("result")}else if(state.people.length||state.trip){openManual("Your saved group is ready to continue.",false);E("groupCard").open=true}else setStage("start")
+load();renderTravelers();renderExpenses();if(state.expenses.length)calculate();setStage("start")
 })();
 function guideMark(el,needed=false){if(el)el.classList.add(needed?'guided-needed':'guided-filled')}function guideGo(el){if(!el)return;el.classList.add('guided-target');el.setAttribute('tabindex','-1');el.focus({preventScroll:true});requestAnimationFrame(()=>requestAnimationFrame(()=>{el.scrollIntoView({behavior:'auto',block:'start'});window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-16));}))}function guideClear(){document.querySelectorAll('.guided-filled,.guided-needed').forEach(el=>el.classList.remove('guided-filled','guided-needed'))}
 </script><script>
 (function(){const limit=1500;function error(t){if(t.length>limit)return 'Please use at most 1,500 characters.';if(t.trim().split(/\s+/).length>250)return 'Please use at most 250 words.';if(t.split(/\r?\n/).length>30)return 'Please use at most 30 lines.';if(t.includes('\t'))return 'Spreadsheet tables are not supported. Describe up to 10 expenses at a time.';if(t.split(/;|\n|\band\s+(?=[A-Za-z][A-Za-z’\x27-]*\s+paid)/i).filter(x=>x.trim()).length>10)return 'Please enter up to 10 expenses at a time.';return '';}
 for(const [id,button] of [['smartText','smartParse'],['smartText','smartApply'],['moreSmart','moreParse']]){const el=document.getElementById(id),b=document.getElementById(button);if(!el||!b||el.dataset.limitReady)continue;el.dataset.limitReady='1';el.removeAttribute('maxlength');const note=document.createElement('p');note.style.cssText='font-size:13px;margin:4px 0 10px;';note.setAttribute('aria-live','polite');el.after(note);function show(msg){note.textContent=msg||el.value.length+' / 1,500 characters';note.style.color=msg?'#9a3412':'inherit';note.hidden=!msg&&el.value.length<1200;}show();el.addEventListener('input',()=>show(error(el.value)));el.addEventListener('paste',e=>{const text=e.clipboardData?.getData('text/plain');if(text==null)return;const next=el.value.slice(0,el.selectionStart)+text+el.value.slice(el.selectionEnd);const msg=error(next);if(msg){e.preventDefault();show(msg);}});b.addEventListener('click',e=>{const msg=error(el.value);if(msg){e.preventDefault();e.stopImmediatePropagation();show(msg);el.focus();}},true);}
-})();</script></body></html>
+})();</script>
+<script>
+(function(){
+ function quickSplitCents(raw,count){
+  var value=String(raw).trim().replace(/^\$\s*/,'');
+  if(!/^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{0,2})?|\.\d{1,2})$/.test(value))return null;
+  var parts=value.replace(/,/g,'').split('.'),cents=Number(parts[0])*100+Number((parts[1]||'').padEnd(2,'0'));
+  if(!Number.isSafeInteger(cents)||cents<=0||cents>100000000)return null;
+  if(!Number.isSafeInteger(count)||count<2||count>1000)return null;
+  var base=Math.floor(cents/count),extra=cents%count;
+  return {total:cents,count:count,base:base,extra:extra};
+ }
+ function cash(cents){return '$'+(cents/100).toFixed(2)}
+ function el(id){return document.getElementById(id)}
+ var toggle=el('quickToggle'),panel=el('quickPanel'),amount=el('quickAmount'),result=el('quickResult'),opened=false,current=null,counted=false,selected='2',other=el('quickOther');
+ function event(name,params){if(typeof gtag==='function')gtag('event',name,params||{});}
+ function render(){
+  var raw=amount.value.trim(),otherRaw=other.value.trim(),count=selected==='other'?(/^\d+$/.test(otherRaw)?Number(otherRaw):NaN):Number(selected);
+  var validCount=Number.isSafeInteger(count)&&count>=2&&count<=1000;
+  current=validCount?quickSplitCents(raw,count):null;
+  el('quickError').textContent=!validCount&&otherRaw?'Enter a whole number from 2 to 1,000.':raw&&validCount&&!current?'Enter a positive amount with up to two decimal places (up to $1,000,000).':'';
+  result.classList.toggle('hidden',!current);el('quickCopyStatus').textContent='';if(!current)return;
+  var same=current.extra===0;
+  el('quickResultLabel').textContent=same?'Each person pays':'Equal split, rounded to cents';
+  el('quickEach').textContent=same?cash(current.base):'';
+  el('quickEach').classList.toggle('hidden',!same);el('quickUneven').classList.toggle('hidden',same);
+  function people(n){return n+' '+(n===1?'person':'people');}
+  el('quickP1Label').textContent=people(current.extra);
+  el('quickP2Label').textContent=people(current.count-current.extra);
+  el('quickP1').textContent=cash(current.base+1);el('quickP2').textContent=cash(current.base);
+  if(!counted){counted=true;event('quick_split_calculated');event('calculate_split',{method:current.count===2?'quick_two':'quick_equal'});}
+ }
+ toggle.onclick=function(){
+  opened=!opened;toggle.setAttribute('aria-expanded',String(opened));panel.classList.toggle('hidden',!opened);document.body.classList.toggle('quickOpen',opened);
+  el('quickToggleLabel').textContent=opened?'← Other split options':'Quick split';el('quickToggleIcon').classList.toggle('hidden',opened);
+  if(opened){counted=false;event('quick_split_opened');render();el('quickHeading').focus({preventScroll:true});}
+ };
+ amount.addEventListener('input',render);other.addEventListener('input',render);
+ var sizes=Array.from(el('quickSizes').querySelectorAll('button'));
+ sizes.forEach(function(btn){btn.onclick=function(){
+  selected=btn.dataset.count;sizes.forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
+  el('quickOtherWrap').classList.toggle('hidden',selected!=='other');render();
+  if(selected==='other')other.focus();
+ };});
+ el('quickCopy').onclick=async function(){
+  if(!current)return;
+  var t='Bill: '+cash(current.total)+'\nSplit between '+current.count+' people\n'+(current.extra===0?'Each person pays '+cash(current.base):current.extra+' '+(current.extra===1?'person pays ':'people each pay ')+cash(current.base+1)+'\n'+(current.count-current.extra)+' '+(current.count-current.extra===1?'person pays ':'people each pay ')+cash(current.base))+'\n\nSplit yours at GirlSplitTheBill.com';
+  try{
+   if(navigator.clipboard)await navigator.clipboard.writeText(t);
+   else{var temp=document.createElement('textarea');temp.value=t;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();var ok=document.execCommand('copy');temp.remove();if(!ok)throw Error('Copy unavailable');}
+   el('quickCopyStatus').textContent='Copied!';event('copy_summary',{detail_level:current.count===2?'quick_two':'quick_equal'});
+  }catch(err){el('quickCopyStatus').textContent='Could not copy. You can select the displayed amounts.';}
+ };
+})();
+</script></body></html>

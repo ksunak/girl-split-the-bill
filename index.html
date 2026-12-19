@@ -430,15 +430,70 @@ body:not([data-stage="start"]) #quickSplit,
 body:not([data-stage="start"]) #choiceMenu,
 body:not([data-stage="start"]) #guidedBack{display:none!important}
 body[data-stage="start"][data-choice="menu"] .quickSplit{margin-bottom:12px}
-#choiceMenu{display:grid;gap:12px;margin:0}
-#choiceMenu .choiceButton,#quickToggle{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px;width:100%;min-height:62px;padding:16px 18px;border:1px solid #bda6b1;border-radius:14px;color:var(--accent-dark);background:#fff;font-size:16px;font-weight:700;line-height:1.35;box-shadow:none;text-decoration:none}
-#quickToggle{background:#eddee5}
-#choiceMenu .choiceButton:hover,#quickToggle:hover{background:#efe0e6}
-#choiceMenu .choiceButton span:last-child,#quickToggleIcon{font-size:21px;font-weight:400;flex-shrink:0}
-#choiceMenu .privacyLine{margin:2px 0 0;text-align:center}
+/* Boutique-inspired entry cards: edited typography, quiet borders and one primary action. */
+#choiceMenu{display:grid;gap:10px;margin:0}
+body[data-stage="start"][data-choice="menu"] .quickSplit{margin-bottom:10px}
+#choiceMenu .choiceButton,#quickToggle{
+ display:grid;grid-template-columns:40px minmax(0,1fr) 22px;align-items:center;text-align:left;gap:13px;
+ width:100%;min-height:84px;padding:16px 19px;border:1px solid #ddd0d4;border-radius:12px;
+ color:var(--ink);background:#fffdfb;font-size:16px;font-weight:650;line-height:1.3;
+ box-shadow:0 3px 12px #392c3305;text-decoration:none;transition:background .15s,border-color .15s,box-shadow .15s
+}
+#quickToggle{background:var(--accent-dark);border-color:var(--accent-dark);color:#fffaf5;box-shadow:0 5px 15px #56324718}
+#choiceMenu .choiceButton:hover{background:#fff6f6;border-color:#a48796;box-shadow:0 4px 14px #392c330b}
+#quickToggle:hover{background:#6a4056;border-color:#6a4056}
+.choiceCopy{display:block;min-width:0}
+.choiceTitle{display:block;font-size:16px;font-weight:680;letter-spacing:-.018em;overflow-wrap:anywhere}
+.choiceNote{display:block;font-size:12px;font-weight:450;color:var(--muted);line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+#quickToggle .choiceNote{color:#f2e5eb}
+.choiceArrow,#quickToggleIcon{font-size:22px;font-weight:400;line-height:1;justify-self:end;color:var(--accent);flex-shrink:0}
+#quickToggleIcon{color:#fffaf5}
+.choiceIcon{position:relative;display:grid;place-items:center;width:40px;height:40px;border:1px solid #e6d9dd;border-radius:10px;background:#f7eff0;color:var(--accent-dark);font-size:26px;font-weight:450;line-height:1}
+#quickToggle .choiceIcon{background:#ffffff12;color:#fffaf5;border:1px solid #ffffff38}
+.choiceChat::before{content:"";width:19px;height:14px;border:1.5px solid currentColor;border-radius:5px;position:absolute;top:10px;left:9px}
+.choiceChat::after{content:"";width:5px;height:5px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;background:#f7eff0;position:absolute;top:23px;left:13px;transform:skewY(-35deg)}
+.choiceEdit::before{content:"";width:5px;height:20px;border:1.5px solid currentColor;border-radius:2px 2px 1px 1px;position:absolute;top:7px;left:16px;transform:rotate(38deg)}
+.choiceEdit::after{content:"";width:5px;height:5px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;position:absolute;bottom:8px;left:11px;transform:rotate(-7deg)}
+#choiceMenu .privacyLine{margin:7px 0 0;text-align:center}
 #choiceMenu #resumeResult{justify-self:center}
 #guidedBack{margin:0 0 8px;padding:8px 3px;min-height:44px;text-align:left}
-body.quickOpen #quickToggle{border:0;background:transparent;padding:6px 3px;min-height:44px;font-size:14px;font-weight:650;justify-content:flex-start}
+body.quickOpen #quickToggle{display:flex;border:0;background:transparent;color:var(--accent-dark);padding:6px 3px;min-height:44px;font-size:14px;font-weight:650;justify-content:flex-start;box-shadow:none}
+body.quickOpen #quickToggle .choiceIcon,body.quickOpen #quickToggle .choiceNote{display:none}
+body.quickOpen #quickToggle .choiceTitle{font-size:14px;font-weight:650;letter-spacing:0}
+/* Make editable surfaces distinct without adding extra labels or decoration. */
+:root{--field:#faf5f0;--field-border:#9c8590;--radius-card:17px;--radius-control:9px}
+.card{border-color:#e2d7da;box-shadow:0 6px 24px #392c3309}
+input:not([type=checkbox]):not([type=radio]),select,textarea,.smart textarea,#moreSmart{
+ background:var(--field);border:1.5px solid var(--field-border);border-radius:9px;box-shadow:none
+}
+input:not([type=checkbox]):not([type=radio]):focus,select:focus,textarea:focus{background:#fff;border-color:var(--accent-dark);outline:2px solid #b995a8;outline-offset:2px}
+.smart textarea,#moreSmart{border-width:1.5px;line-height:1.55;min-height:108px}
+button.primary,#share{border-radius:9px;background:var(--accent-dark);border-color:var(--accent-dark);box-shadow:none}
+button.primary:hover,#share:hover{background:#6a4056}
+.quickSizes button{border-radius:8px;border-color:#b9a1ae}
+.quickResult{background:#f5ecee;border-color:#e5d9de;border-radius:12px}
+@media(max-width:350px){
+ #choiceMenu .choiceButton,#quickToggle{grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;padding:14px 12px;min-height:80px}
+ .choiceIcon{transform:scale(.85);transform-origin:left center}
+ .choiceTitle{font-size:15px}
+ .choiceNote{font-size:12px}
+}
+
+/* The bottom of the page uses the same editorial rhythm as the calculator choices. */
+.seoInfo{margin:46px 0 0;padding:24px 0 0;border-top:1px solid var(--line);text-align:left}
+.seoInfo h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:400;letter-spacing:-.035em;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+.seoInfo .seoIntro{max-width:54ch;margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.65}
+.resourceList{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.resourceList li{margin:0;border-bottom:1px solid var(--line)}
+.resourceLink{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:center;padding:13px 0;min-height:60px;color:var(--accent-dark);text-decoration:none}
+.resourceTitle{font-size:14px;font-weight:650;line-height:1.4;letter-spacing:-.01em}
+.resourceDescription{grid-column:1;font-size:13px;line-height:1.5;color:var(--muted);font-weight:400}
+.resourceArrow{grid-column:2;grid-row:1/3;font-size:20px;font-weight:400;line-height:1}
+.resourceLink:hover .resourceTitle{text-decoration:underline;text-underline-offset:3px}
+.siteFooter{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:17px 0 0;padding:0;border:0;text-align:left;font-size:12px;line-height:1.5;color:var(--muted)}
+.siteFooter .footerBrand{font-weight:650;color:var(--ink)}
+.siteFooter a{min-height:44px;display:inline-flex;align-items:center;font-size:12px;font-weight:650;color:var(--accent-dark)}
+@media(max-width:520px){.seoInfo{margin-top:36px;padding-top:20px}.seoInfo h2{font-size:23px}.resourceLink{padding:12px 0}.siteFooter{margin-top:12px}}
 
 </style></head>
 <body data-stage="start" data-choice="menu"><main>
@@ -456,7 +511,7 @@ body.quickOpen #quickToggle{border:0;background:transparent;padding:6px 3px;min-
 <p class="lead">A free bill splitter for dinners, trips and shared expenses.</p>
 </header>
 <section id="quickSplit" class="quickSplit" aria-label="Quick split">
-<button type="button" id="quickToggle" class="quickToggle" aria-expanded="false" aria-controls="quickPanel"><span id="quickToggleLabel">Quick split</span><span id="quickToggleIcon" aria-hidden="true">→</span></button>
+<button type="button" id="quickToggle" class="quickToggle" aria-expanded="false" aria-controls="quickPanel"><span class="choiceIcon" aria-hidden="true">÷</span><span class="choiceCopy"><span class="choiceTitle" id="quickToggleLabel">Quick split</span><span class="choiceNote">One bill, equal shares</span></span><span id="quickToggleIcon" aria-hidden="true">→</span></button>
 <div id="quickPanel" class="card hidden">
 <h2 id="quickHeading" tabindex="-1">Quick split</h2>
 <label for="quickAmount" class="quickLabel">Total bill (including tip)</label>
@@ -477,8 +532,8 @@ body.quickOpen #quickToggle{border:0;background:transparent;padding:6px 3px;min-
 <p class="privacyLine">No account needed</p>
 </section>
 <section id="choiceMenu" class="manualChoice" aria-label="Other ways to split">
-<button id="guidedToggle" type="button" class="choiceButton" aria-expanded="false" aria-controls="smartSplit"><span>Help me enter my expenses</span><span aria-hidden="true">→</span></button>
-<button type="button" id="manualToggle" class="choiceButton" aria-expanded="false" aria-controls="manualCalculator"><span>Enter expenses myself</span><span aria-hidden="true">→</span></button>
+<button id="guidedToggle" type="button" class="choiceButton" aria-expanded="false" aria-controls="smartSplit"><span class="choiceIcon choiceChat" aria-hidden="true"></span><span class="choiceCopy"><span class="choiceTitle">Help me enter my expenses</span><span class="choiceNote">Describe what happened</span></span><span class="choiceArrow" aria-hidden="true">→</span></button>
+<button type="button" id="manualToggle" class="choiceButton" aria-expanded="false" aria-controls="manualCalculator"><span class="choiceIcon choiceEdit" aria-hidden="true"></span><span class="choiceCopy"><span class="choiceTitle">Enter expenses myself</span><span class="choiceNote">Choose people and expenses</span></span><span class="choiceArrow" aria-hidden="true">→</span></button>
 <button id="resumeResult" type="button" class="quiet hidden">View saved split</button>
 <p class="privacyLine">No account needed</p>
 </section>
@@ -541,12 +596,16 @@ body.quickOpen #quickToggle{border:0;background:transparent;padding:6px 3px;min-
 </section>
 
 </div>
-<section class="seoInfo"><h2>Split shared expenses with friends</h2><p class="sub">Add each expense, choose who actually shared it, and we'll handle who owes whom. Split evenly, customize shares, add a tip, or help cover someone special. No sign-up or spreadsheet required.</p>
-
-<p class="sub">Splitting one restaurant receipt when only some friends had drinks? <a href="/dinner-bill-calculator.html" style="color:var(--accent-dark);font-weight:700">Try the Dinner Bill Calculator →</a></p>
-<p class="sub">Sharing rent, utilities, or groceries with roommates? <a href="/roommate-expense-calculator.html" style="color:var(--accent-dark);font-weight:700">Try the Roommate Expense Calculator →</a></p>
-<p class="sub">Want tips for splitting shared dishes, tax, and birthday dinners? <a href="/dinner-bill-splitting-guide.html" style="color:var(--accent-dark);font-weight:700">Read our dinner splitting guide →</a></p>
-</section><footer class="siteFooter">Girl Split the Bill 💕 &nbsp;·&nbsp; <a href="/dinner-bill-calculator.html">Dinner Bill Calculator</a> &nbsp;·&nbsp; <a href="/roommate-expense-calculator.html">Roommate Expense Calculator</a> &nbsp;·&nbsp; <a href="/dinner-bill-splitting-guide.html">Dinner Splitting Guide</a> &nbsp;·&nbsp; <a href="/about.html">About</a></footer>
+<section class="seoInfo" aria-labelledby="seoHeading">
+<h2 id="seoHeading">Split shared expenses with friends</h2>
+<p class="seoIntro">Add each expense, choose who actually shared it, and we'll handle who owes whom. Split evenly, customize shares, add a tip, or help cover someone special. No sign-up or spreadsheet required.</p>
+<nav aria-label="More calculators and guides"><ul class="resourceList">
+<li><a class="resourceLink" href="/dinner-bill-calculator.html"><span class="resourceTitle">Dinner bill calculator</span><span class="resourceDescription">Split a restaurant receipt, even when only some friends had drinks.</span><span class="resourceArrow" aria-hidden="true">→</span></a></li>
+<li><a class="resourceLink" href="/roommate-expense-calculator.html"><span class="resourceTitle">Roommate expense calculator</span><span class="resourceDescription">Share rent, utilities and groceries with roommates.</span><span class="resourceArrow" aria-hidden="true">→</span></a></li>
+<li><a class="resourceLink" href="/dinner-bill-splitting-guide.html"><span class="resourceTitle">Dinner splitting guide</span><span class="resourceDescription">Tips for shared dishes, tax, tip and birthday dinners.</span><span class="resourceArrow" aria-hidden="true">→</span></a></li>
+</ul></nav>
+</section>
+<footer class="siteFooter"><span class="footerBrand">GirlSplitTheBill</span><a href="/about.html">About</a></footer>
 </main><div id="saveDock" class="hidden"><button type="button" class="primary" id="dockSave">Save expense &amp; calculate split</button></div>
 
 <script>
